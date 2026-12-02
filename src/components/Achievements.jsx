@@ -1,5 +1,5 @@
-import { useState, useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { SectionTitle } from './Chrome'
 import { FEATURED_MILESTONES, ACHIEVEMENTS, ACHIEVEMENT_STATS, ACHIEVEMENT_FILTERS } from '../data'
 
@@ -48,6 +48,84 @@ const milestoneTone = {
   },
 }
 
+/* ============ IMAGE LIGHTBOX ============ */
+function Lightbox({ items, index, onClose, onChange }) {
+  const item = items[index]
+  const closeRef = useRef(null)
+  const go = (d) => onChange((index + d + items.length) % items.length)
+
+  useEffect(() => {
+    closeRef.current?.focus()
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowRight') go(1)
+      if (e.key === 'ArrowLeft') go(-1)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  })
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      role="dialog"
+      aria-modal="true"
+      aria-label={item.title}
+      className="fixed inset-0 z-[95] flex flex-col items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <button
+        ref={closeRef}
+        type="button"
+        onClick={onClose}
+        aria-label="Close image"
+        className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white transition-colors hover:bg-white/20"
+      >
+        &times;
+      </button>
+
+      {items.length > 1 && (
+        <>
+          <button
+            type="button"
+            aria-label="Previous image"
+            onClick={(e) => { e.stopPropagation(); go(-1) }}
+            className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:left-6"
+          >
+            <i className="fas fa-chevron-left" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next image"
+            onClick={(e) => { e.stopPropagation(); go(1) }}
+            className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:right-6"
+          >
+            <i className="fas fa-chevron-right" />
+          </button>
+        </>
+      )}
+
+      <img
+        key={item.image}
+        src={item.image}
+        alt={item.title}
+        onClick={(e) => e.stopPropagation()}
+        className="max-h-[78svh] max-w-full rounded-xl object-contain shadow-2xl"
+      />
+      <div className="mt-4 max-w-xl text-center text-white" onClick={(e) => e.stopPropagation()}>
+        <p className="font-head text-base font-semibold md:text-lg">{item.title}</p>
+        <p className="mt-1 text-xs text-white/60">
+          {item.rank} · {item.year}
+          {items.length > 1 && <span className="ml-2 tabular-nums">({index + 1}/{items.length})</span>}
+        </p>
+      </div>
+    </motion.div>
+  )
+}
+
 /* ============ FEATURED MILESTONES (trophy vault) ============
    One large champion card beside two stacked columns of smaller cards.
    The rest of the milestones sit behind a "show all" toggle. */
@@ -58,7 +136,7 @@ const VAULT = {
 }
 const matchKey = (m, key) => m.title.includes(key)
 
-function MilestoneCard({ m, featured = false }) {
+function MilestoneCard({ m, featured = false, onOpen }) {
   const tone = milestoneTone[m.tone]
   return (
     <motion.article
@@ -70,13 +148,23 @@ function MilestoneCard({ m, featured = false }) {
     >
       <div className={`relative mb-4 overflow-hidden rounded-2xl border border-main/10 ${featured ? 'aspect-[16/10]' : 'aspect-video'}`}>
         {m.image ? (
-          <img src={m.image} alt={m.title} loading="lazy" className="h-full w-full object-cover" />
+          <button
+            type="button"
+            onClick={() => onOpen(m)}
+            aria-label={`View photo: ${m.title}`}
+            className="group/img block h-full w-full cursor-zoom-in"
+          >
+            <img src={m.image} alt={m.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover/img:scale-105" />
+            <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover/img:bg-black/35">
+              <i className="fas fa-expand text-xl text-white opacity-0 transition-opacity duration-300 group-hover/img:opacity-100" />
+            </span>
+          </button>
         ) : (
           <div className={`absolute inset-0 flex items-center justify-center bg-gradient-to-br ${tone.gradient}`}>
             <i className={`fas ${m.icon} text-4xl ${tone.icon}`} />
           </div>
         )}
-        <span className={`absolute right-3 top-3 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-md ${tone.badge}`}>
+        <span className={`pointer-events-none absolute right-3 top-3 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-md ${tone.badge}`}>
           {m.rank}
         </span>
       </div>
@@ -102,6 +190,9 @@ function MilestoneCard({ m, featured = false }) {
 
 export function Achievements() {
   const [showAll, setShowAll] = useState(false)
+  const [lb, setLb] = useState(null) // index into `gallery`
+  const gallery = FEATURED_MILESTONES.filter((m) => m.image)
+  const open = (m) => setLb(gallery.indexOf(m))
   const pick = (keys) => keys.map((k) => FEATURED_MILESTONES.find((m) => matchKey(m, k))).filter(Boolean)
   const main = pick(VAULT.main)
   const left = pick(VAULT.left)
@@ -116,21 +207,21 @@ export function Achievements() {
 
         <div className="flex flex-col items-start gap-5 lg:flex-row">
           <div className="flex w-full min-w-0 flex-col gap-5 lg:flex-[2_1_0]">
-            {main.map((m, i) => <MilestoneCard key={m.title} m={m} featured={i === 0} />)}
+            {main.map((m, i) => <MilestoneCard key={m.title} m={m} featured={i === 0} onOpen={open} />)}
           </div>
           <div className="flex w-full min-w-0 flex-col gap-5 sm:flex-row lg:flex-[2_1_0]">
             <div className="flex min-w-0 flex-1 flex-col gap-5">
-              {left.map((m) => <MilestoneCard key={m.title} m={m} />)}
+              {left.map((m) => <MilestoneCard key={m.title} m={m} onOpen={open} />)}
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-5">
-              {right.map((m) => <MilestoneCard key={m.title} m={m} />)}
+              {right.map((m) => <MilestoneCard key={m.title} m={m} onOpen={open} />)}
             </div>
           </div>
         </div>
 
         {showAll && (
           <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {rest.map((m) => <MilestoneCard key={m.title} m={m} />)}
+            {rest.map((m) => <MilestoneCard key={m.title} m={m} onOpen={open} />)}
           </div>
         )}
 
@@ -146,6 +237,12 @@ export function Achievements() {
           </button>
         </div>
       </div>
+
+      <AnimatePresence>
+        {lb !== null && (
+          <Lightbox items={gallery} index={lb} onClose={() => setLb(null)} onChange={setLb} />
+        )}
+      </AnimatePresence>
     </section>
   )
 }
@@ -168,77 +265,103 @@ const chipTone = {
   green: 'text-accent3 border-accent3/40',
 }
 
-function AwardCard({ a, index }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, amount: 0.1, margin: '0px 0px 80px 0px' })
+const CATEGORY_LABEL = { competitions: 'Competition', leadership: 'Leadership', workshops: 'Workshop' }
+const PAGE_SIZE = 9
 
+function AwardCard({ a }) {
   return (
     <motion.div
-      ref={ref}
-      layout
-      initial={{ opacity: 0, y: 16 }}
-      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-      transition={{ duration: 0.3, delay: (index % 3) * 0.05, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className="glass glow-border relative flex flex-col rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1"
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.25 }}
+      className="glass glow-border flex gap-4 rounded-2xl p-4"
     >
-      {a.rank && (
-        <span className={`absolute right-4 top-4 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${rankTone[a.tone]}`}>
-          {a.rank}
-        </span>
-      )}
-      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-accent/12 text-accent">
+      <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-accent/12 text-accent">
         <i className={`fas ${a.icon}`} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          {a.rank && (
+            <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${rankTone[a.tone]}`}>
+              {a.rank}
+            </span>
+          )}
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-muted/80">{CATEGORY_LABEL[a.category]}</span>
+        </div>
+        <h3 className="mt-1.5 font-head text-sm font-semibold leading-snug">{a.title}</h3>
+        <p className="mt-0.5 text-[11px] text-muted">
+          <span className="font-medium text-accent2">{a.org}</span> · {a.year}
+        </p>
+        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted">{a.desc}</p>
       </div>
-      <h3 className="pr-16 font-head text-sm font-semibold leading-snug">{a.title}</h3>
-      <p className="mt-1 text-xs font-medium text-accent2">{a.org}</p>
-      <p className="text-[11px] text-muted">{a.year}</p>
-      <p className="mt-2 text-xs leading-relaxed text-muted">{a.desc}</p>
     </motion.div>
   )
 }
 
 export function AwardsWall() {
   const [filter, setFilter] = useState('all')
-  const visible = ACHIEVEMENTS.filter((a) => filter === 'all' || a.category === filter)
+  const [expanded, setExpanded] = useState(false)
+  const list = ACHIEVEMENTS.filter((a) => filter === 'all' || a.category === filter)
+  const visible = expanded ? list : list.slice(0, PAGE_SIZE)
+  const countOf = (v) => (v === 'all' ? ACHIEVEMENTS.length : ACHIEVEMENTS.filter((a) => a.category === v).length)
 
   return (
     <section id="awards" className="deck-section">
-      <div className="mx-auto flex w-full max-w-6xl flex-col px-5 pt-16" style={{ maxHeight: '100svh' }}>
-        <SectionTitle title="Awards & Recognition" subtitle="The full trophy cabinet — recognition for excellence, innovation, and leadership" />
+      <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-20">
+        <SectionTitle title="Awards & Recognition" subtitle="From podium finishes to professional training — everything in one place" />
 
-        <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
+        <div className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {ACHIEVEMENT_STATS.map((s) => {
+            const [num, ...rest] = s.label.split(' ')
+            return (
+              <div key={s.label} className={`glass rounded-2xl border px-4 py-4 text-center ${chipTone[s.tone]}`}>
+                <i className={`fas ${s.icon} text-sm`} />
+                <div className="mt-1 font-head text-2xl font-bold">{num}</div>
+                <div className="text-[11px] font-medium text-muted">{rest.join(' ')}</div>
+              </div>
+            )
+          })}
+        </div>
+
+        <div role="tablist" aria-label="Filter awards" className="mb-6 flex flex-wrap items-center justify-center gap-2">
           {ACHIEVEMENT_FILTERS.map((f) => (
             <button
               key={f.value}
               type="button"
-              onClick={() => setFilter(f.value)}
+              role="tab"
+              aria-selected={filter === f.value}
+              onClick={() => { setFilter(f.value); setExpanded(false) }}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-300 md:text-sm ${
                 filter === f.value
                   ? 'bg-accent text-white shadow-[0_0_20px_var(--glow)]'
                   : 'glass text-muted hover:text-main'
               }`}
             >
-              {f.label}
+              {f.label} <span className="ml-1 opacity-70">{countOf(f.value)}</span>
             </button>
           ))}
         </div>
 
-        <div className="mb-5 flex flex-wrap items-center justify-center gap-2">
-          {ACHIEVEMENT_STATS.map((s) => (
-            <div key={s.label} className={`glass rounded-full border px-3.5 py-1.5 text-xs font-semibold ${chipTone[s.tone]}`}>
-              <i className={`fas ${s.icon} mr-1.5`} />
-              {s.label}
-            </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {visible.map((a) => (
+            <AwardCard key={a.category + a.title + a.year + (a.rank ?? '')} a={a} />
           ))}
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto pb-8 scrollbar-thin">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((a, i) => (
-              <AwardCard key={a.title + a.year + (a.rank ?? '')} a={a} index={i} />
-            ))}
+        {list.length > PAGE_SIZE && (
+          <div className="mt-8 text-center">
+            <button
+              type="button"
+              onClick={() => setExpanded((v) => !v)}
+              aria-expanded={expanded}
+              className="glass glow-border inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-accent transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              {expanded ? 'Show fewer' : `Show all ${list.length}`}
+              <i className={`fas fa-chevron-${expanded ? 'up' : 'down'} text-xs`} />
+            </button>
           </div>
-        </div>
+        )}
       </div>
     </section>
   )
