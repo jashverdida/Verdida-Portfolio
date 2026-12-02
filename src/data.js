@@ -19,7 +19,7 @@ export const NAV_LINKS = [
   { href: '#achievements', label: 'Achievements', icon: 'fa-trophy' },
 ]
 
-export const TYPING_TEXTS = ['QA Lead', 'QA Analyst', 'Full-Stack Developer', 'Software Developer', 'Problem Solver']
+export const TYPING_TEXTS = ['QA Lead', 'QA Engineer', 'QA Analyst', 'Software Engineer', 'Software Developer', 'Application Developer', 'Web Developer', 'Full-Stack Developer']
 
 export const HERO_BLURB =
   'A Bachelor of Science in Information Technology graduate dedicated to driving client success through seamless technical implementations. I bring a strong foundation in software ecosystems, demonstrated through hands-on development and rapid problem-solving in competitive hackathons.'

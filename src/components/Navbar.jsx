@@ -21,7 +21,9 @@ export default function Navbar({ active, scrolled, light, onToggleTheme, onNavig
     <>
       <nav
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-          scrolled ? 'glass shadow-lg shadow-black/20' : 'bg-transparent'
+          scrolled
+            ? 'glass shadow-lg shadow-black/20'
+            : 'bg-transparent hover:bg-deep/70 hover:shadow-lg hover:shadow-black/20 hover:backdrop-blur-xl'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
@@ -39,7 +41,7 @@ export default function Navbar({ active, scrolled, light, onToggleTheme, onNavig
                     className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${
                       active === l.href.slice(1)
                         ? 'bg-accent/15 text-accent'
-                        : 'text-muted hover:text-main'
+                        : 'text-muted hover:bg-main/8 hover:text-main'
                     }`}
                   >
                     {l.label}
@@ -60,7 +62,7 @@ export default function Navbar({ active, scrolled, light, onToggleTheme, onNavig
             <a
               href="#contact"
               onClick={(e) => go(e, '#contact')}
-              className="hidden rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white transition-all duration-300 hover:bg-accent-hover hover:shadow-[0_0_24px_var(--glow)] sm:inline-block"
+              className="hidden rounded-full border-2 border-accent bg-accent px-5 py-1.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-page hover:text-accent hover:shadow-[0_0_24px_var(--glow)] sm:inline-block"
             >
               Contact Me
             </a>
