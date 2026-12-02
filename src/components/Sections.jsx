@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView } from 'framer-motion'
 import { SectionTitle } from './Chrome'
-import HorizontalGallery from './HorizontalGallery'
 import { useTypewriter, useCountUp } from '../hooks'
 import {
   TYPING_TEXTS, HERO_BLURB, ABOUT_QUOTE, ABOUT_TEXT, COMPETENCIES,
@@ -372,47 +371,80 @@ export function TechStack() {
 }
 
 /* ================= PROJECTS (horizontal gallery) ================= */
+const PROJECTS_PREVIEW = 6
+
+function ProjectCard({ p }) {
+  const live = p.link.startsWith('http')
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.3 }}
+      className="glass glow-border group flex flex-col overflow-hidden rounded-3xl"
+    >
+      <div className="relative flex h-32 items-center justify-center overflow-hidden" style={{ background: p.gradient }}>
+        <i className={`fas ${p.icon} absolute -bottom-4 -right-3 text-[7rem] text-white/15 transition-transform duration-500 group-hover:scale-110`} />
+        <i className={`fas ${p.icon} relative text-4xl text-white drop-shadow transition-transform duration-500 group-hover:scale-110`} />
+        <span className="absolute left-3 top-3 rounded-full bg-black/30 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">{p.year}</span>
+        {live && (
+          <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-black/30 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent3" /> Live
+          </span>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="font-head text-lg font-bold">{p.name}</h3>
+        <p className="mt-2 flex-1 text-xs leading-relaxed text-muted md:text-[13px]">{p.desc}</p>
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {p.tech.map((t) => (
+            <span key={t} className="rounded-full bg-accent/12 px-2.5 py-0.5 text-[11px] font-semibold text-accent">{t}</span>
+          ))}
+        </div>
+        <div className="mt-4 border-t border-main/10 pt-3">
+          {live ? (
+            <a
+              href={p.link}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-all duration-300 hover:gap-3"
+            >
+              View Live Project <i className="fas fa-arrow-up-right-from-square text-xs" />
+            </a>
+          ) : (
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-muted">
+              <i className="fas fa-lock text-[10px]" /> No public link yet
+            </span>
+          )}
+        </div>
+      </div>
+    </motion.article>
+  )
+}
+
 export function Projects() {
+  const [showAll, setShowAll] = useState(false)
+  const visible = showAll ? PROJECTS : PROJECTS.slice(0, PROJECTS_PREVIEW)
   return (
     <section id="projects" className="deck-section">
-      <div className="mx-auto w-full max-w-6xl px-5 pt-16">
-        <SectionTitle title="Featured Projects" subtitle="A selection of projects I've designed and built — slide to explore" />
-        <HorizontalGallery alignStart ariaLabel="Projects gallery" autoPlay slideClassName="gap-5 px-5 py-2 md:px-12">
-          {PROJECTS.map((p) => (
-            <article
-              key={p.name}
-              className="glass glow-border group flex w-[82vw] max-w-sm flex-col overflow-hidden rounded-3xl transition-transform duration-400 hover:-translate-y-1.5 hover:scale-[1.015] md:w-96"
+      <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-20">
+        <SectionTitle title="Featured Projects" subtitle="A selection of projects I've designed and built" />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {visible.map((p) => <ProjectCard key={p.name} p={p} />)}
+        </div>
+        {PROJECTS.length > PROJECTS_PREVIEW && (
+          <div className="mt-8 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((v) => !v)}
+              aria-expanded={showAll}
+              className="glass glow-border inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-accent transition-transform duration-300 hover:-translate-y-0.5"
             >
-              <div className="relative flex aspect-video items-center justify-center overflow-hidden" style={{ background: p.gradient }}>
-                <i className={`fas ${p.icon} text-5xl text-white/85 transition-transform duration-500 group-hover:scale-110`} />
-                <span className="glass absolute right-3 top-3 rounded-full px-3 py-1 text-xs font-semibold text-white">{p.year}</span>
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-head text-lg font-bold">{p.name}</h3>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {p.tech.map((t) => (
-                    <span key={t} className="rounded-full bg-accent/12 px-2.5 py-0.5 text-[11px] font-semibold text-accent">{t}</span>
-                  ))}
-                </div>
-                <p className="mt-3 flex-1 text-xs leading-relaxed text-muted md:text-[13px]">{p.desc}</p>
-                {p.link.startsWith('http') ? (
-                  <a
-                    href={p.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-all duration-300 hover:gap-3"
-                  >
-                    View Live Project <i className="fas fa-arrow-up-right-from-square text-xs" />
-                  </a>
-                ) : (
-                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-muted">
-                    <i className="fas fa-lock text-xs" /> No public link yet
-                  </span>
-                )}
-              </div>
-            </article>
-          ))}
-        </HorizontalGallery>
+              {showAll ? 'Show fewer' : `Show all ${PROJECTS.length} projects`}
+              <i className={`fas fa-chevron-${showAll ? 'up' : 'down'} text-xs`} />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )
