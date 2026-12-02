@@ -11,12 +11,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
  * overshoot by the rail padding and the snap engine pulled it back,
  * making clicks appear to do nothing).
  *
- * Autoplay: advances one slide at a time, holding each slide ~0.5s
+ * Autoplay: advances one slide at a time, holding each slide ~4s
  * after its transition (AUTO_PLAY_INTERVAL_MS). Pauses while hovered,
  * for a few seconds after any touch/drag/wheel, when the gallery is
  * off-screen, and entirely under prefers-reduced-motion.
  */
-const AUTO_PLAY_INTERVAL_MS = 1100 // ~0.6s transition + ~0.5s dwell per slide
+const AUTO_PLAY_INTERVAL_MS = 4500 // ~0.6s transition + ~4s to read each slide
 const INTERACTION_RESUME_MS = 5000
 
 export default function HorizontalGallery({

@@ -84,7 +84,7 @@ export default function Contact({ onToast }) {
           </motion.form>
         </div>
 
-        <footer className="mt-10 border-t border-white/5 pt-5 text-center text-xs text-muted">
+        <footer className="mt-10 border-t border-main/5 pt-5 text-center text-xs text-muted">
           © 2026 Jashmine Verdida. All Rights Reserved.
         </footer>
       </div>

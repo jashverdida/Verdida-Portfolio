@@ -70,7 +70,7 @@ export function Hero({ onNavigate, onPreviewResume }) {
           <div className="float-slow">
             <img
               src="/images/portfolio.JPG"
-              alt="Jashmine Verdida Portfolio"
+              alt="Portrait of Jashmine Verdida"
               className="h-52 w-52 rounded-full border-4 border-accent/60 object-cover shadow-[0_0_60px_var(--glow)] md:h-72 md:w-72"
             />
           </div>
@@ -152,7 +152,7 @@ export function Experience() {
     <section id="experience" className="deck-section">
       <div className="mx-auto w-full max-w-4xl px-5 pt-16">
         <SectionTitle title="Experience & Education" subtitle="My professional journey and academic background" />
-        <div className="relative space-y-5 before:absolute before:bottom-2 before:left-5 before:top-2 before:w-px before:bg-gradient-to-b before:from-accent before:via-accent2 before:to-accent3 md:space-y-6">
+        <div className="relative space-y-5 before:absolute before:bottom-2 before:left-[22px] before:top-2 before:w-px before:bg-gradient-to-b before:from-accent before:via-accent2 before:to-accent3 md:space-y-6">
           {TIMELINE.map((item, i) => (
             <motion.div
               key={item.title}
@@ -263,14 +263,20 @@ export function Projects() {
                   ))}
                 </div>
                 <p className="mt-3 flex-1 text-xs leading-relaxed text-muted md:text-[13px]">{p.desc}</p>
-                <a
-                  href={p.link}
-                  target={p.link.startsWith('http') ? '_blank' : undefined}
-                  rel="noreferrer"
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-all duration-300 hover:gap-3"
-                >
-                  View Project <i className="fas fa-arrow-right" />
-                </a>
+                {p.link.startsWith('http') ? (
+                  <a
+                    href={p.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-all duration-300 hover:gap-3"
+                  >
+                    View Live Project <i className="fas fa-arrow-up-right-from-square text-xs" />
+                  </a>
+                ) : (
+                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-muted">
+                    <i className="fas fa-lock text-xs" /> No public link yet
+                  </span>
+                )}
               </div>
             </article>
           ))}

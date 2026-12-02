@@ -64,7 +64,7 @@ export function Achievements() {
                   className={`glass glow-border mx-auto grid max-w-4xl gap-6 rounded-3xl p-6 transition-transform duration-500 hover-scale-101 md-grid-cols-custom md:items-center md:gap-8 md:p-8 ${tone.glow}`}
                 >
                   {/* Image placeholder — swap the inner div for an <img className="h-full w-full object-cover" /> */}
-                  <div className="relative milestone-aspect overflow-hidden rounded-2xl border border-white/10">
+                  <div className="relative milestone-aspect overflow-hidden rounded-2xl border border-main/10">
                     {m.image ? (
                       <img
                         src={m.image}
@@ -76,7 +76,7 @@ export function Achievements() {
                         <div className={`absolute inset-0 ${tone.gradient}`} />
                         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
                           <i className={`fas ${m.icon} text-5xl ${tone.icon}`} />
-                          <span className="rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium tracking-wide text-muted">
+                          <span className="rounded-full border border-main/15 px-3 py-1 text-[11px] font-medium tracking-wide text-muted">
                             <i className="fas fa-image mr-1.5" />
                             photo coming soon
                           </span>
@@ -134,15 +134,15 @@ const chipTone = {
 
 function AwardCard({ a, index }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, amount: 0.2 })
+  const inView = useInView(ref, { once: true, amount: 0.1, margin: '0px 0px 80px 0px' })
 
   return (
     <motion.div
       ref={ref}
       layout
-      initial={{ opacity: 0, y: 24 }}
-      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-      transition={{ duration: 0.45, delay: index * 0.06, ease: [0.25, 0.46, 0.45, 0.94] }}
+      initial={{ opacity: 0, y: 16 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+      transition={{ duration: 0.3, delay: (index % 3) * 0.05, ease: [0.25, 0.46, 0.45, 0.94] }}
       className="glass glow-border relative flex flex-col rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1"
     >
       {a.rank && (

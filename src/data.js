@@ -39,7 +39,7 @@ export const COMPETENCIES = [
 ]
 
 export const STATS = [
-  { icon: 'fa-folder-open', target: 10, suffix: '+', label: 'Projects Built' },
+  { icon: 'fa-folder-open', target: 11, suffix: '+', label: 'Projects Built' },
   { icon: 'fa-trophy', target: 15, suffix: '+', label: 'Awards & Recognition' },
   { icon: 'fa-code', target: 25, suffix: '+', label: 'Technologies' },
   { icon: 'fa-laptop-code', target: 8, suffix: '+', label: 'Hackathons' },

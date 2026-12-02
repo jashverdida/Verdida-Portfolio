@@ -1,29 +1,43 @@
 import { useEffect, useState } from 'react'
 import { SECTIONS } from '../data'
 
+const LOAD_MS = 1000
+
 export function LoadingScreen() {
-  const [phase, setPhase] = useState('loading') // loading -> fading -> gone
+  const [phase, setPhase] = useState('loading') // loading -> leaving -> gone
+  const [pct, setPct] = useState(0)
+
   useEffect(() => {
-    const t1 = setTimeout(() => setPhase('fading'), 1400)
-    const t2 = setTimeout(() => setPhase('gone'), 2000)
-    return () => { clearTimeout(t1); clearTimeout(t2) }
+    const t1 = setTimeout(() => setPhase('leaving'), LOAD_MS + 100)
+    const t2 = setTimeout(() => setPhase('gone'), LOAD_MS + 800)
+    let raf
+    const start = performance.now()
+    const tick = (now) => {
+      const t = Math.min((now - start) / LOAD_MS, 1)
+      setPct(Math.round((1 - Math.pow(1 - t, 3)) * 100))
+      if (t < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => { clearTimeout(t1); clearTimeout(t2); cancelAnimationFrame(raf) }
   }, [])
+
   if (phase === 'gone') return null
+
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-deep transition-opacity duration-600 ${
-        phase === 'fading' ? 'opacity-0' : 'opacity-100'
-      }`}
+      className={`loader ${phase === 'leaving' ? 'loader-out' : ''}`}
+      role="status"
+      aria-label="Loading portfolio"
     >
-      <div className="w-64 text-center">
-        <div className="font-head text-3xl font-bold">
-          Jashmine<span className="text-accent">.Dev</span>
-        </div>
-        <div className="mt-5 h-1 overflow-hidden rounded-full bg-card">
-          <div className="loading-fill h-full rounded-full bg-gradient-to-r from-accent to-accent2" />
-        </div>
-        <p className="mt-4 text-sm text-muted">Building something great...</p>
+      <div className="loader-word font-head">
+        <span><span className="loader-word-in">Jashmine<span className="text-accent">.Dev</span></span></span>
       </div>
+
+      <div className="loader-foot">
+        <span className="loader-meta">Portfolio</span>
+        <span className="loader-meta font-mono tabular-nums">{String(pct).padStart(3, '0')}</span>
+      </div>
+      <div className="loader-line"><i style={{ transform: `scaleX(${pct / 100})` }} /></div>
     </div>
   )
 }
@@ -47,7 +61,7 @@ export function CursorGlow() {
 /** Right-edge vertical dot rail — the spatial map of the deck. */
 export function SectionDots({ active, onNavigate }) {
   return (
-    <div className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 md:flex lg:right-6">
+    <div className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 xl:flex">
       {SECTIONS.map((s) => (
         <button
           key={s.id}

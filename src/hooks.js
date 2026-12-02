@@ -55,7 +55,7 @@ export function useActiveSection(deckRef, sectionIds) {
       (entries) => {
         entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id) })
       },
-      { root: deck, threshold: 0.5 }
+      { root: deck, rootMargin: '-45% 0px -45% 0px', threshold: 0 }
     )
     sectionIds.forEach((id) => {
       const el = document.getElementById(id)

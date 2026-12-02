@@ -66,13 +66,13 @@ export default function ResumeModal({ open, onClose }) {
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
       <div className="glass flex max-h-[92svh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl">
-        <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-main/10 px-6 py-4">
           <h2 className="font-head text-lg font-semibold">Resume Preview</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close resume preview"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-xl text-muted transition-colors hover:bg-white/10 hover:text-main"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-xl text-muted transition-colors hover:bg-main/10 hover:text-main"
           >
             &times;
           </button>
@@ -86,10 +86,10 @@ export default function ResumeModal({ open, onClose }) {
           )}
           <div ref={containerRef} />
         </div>
-        <div className="border-t border-white/10 px-6 py-4 text-right">
+        <div className="border-t border-main/10 px-6 py-4 text-right">
           <a
             href="/resume.pdf"
-            download="Jashmine_Verdida_Resume"
+            download="Jashmine_Verdida_Resume.pdf"
             className="inline-block rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-accent-hover hover:shadow-[0_0_24px_var(--glow)]"
           >
             <i className="fas fa-download mr-2" />
