@@ -22,20 +22,27 @@ export const NAV_LINKS = [
 export const TYPING_TEXTS = ['QA Lead', 'QA Engineer', 'QA Analyst', 'Software Engineer', 'Software Developer', 'Application Developer', 'Web Developer', 'Full-Stack Developer']
 
 export const HERO_BLURB =
-  'A Bachelor of Science in Information Technology graduate dedicated to driving client success through seamless technical implementations. I bring a strong foundation in software ecosystems, demonstrated through hands-on development and rapid problem-solving in competitive hackathons.'
+  'BSIT graduate, QA Engineer, Web Developer, and QA Lead Intern who tests and builds web software end to end. I automate quality checks with Playwright, build interfaces in React and TypeScript, and have won championships at LAMBO 2026 and the PSITE Innovation Challenge.'
 
 export const ABOUT_QUOTE = `"The key is not to prioritize what's on your schedule, but to schedule your priorities."`
 
 export const ABOUT_TEXT =
-  'I am a Bachelor of Science in Information Technology graduate from the University of Cebu – Banilad (2022–2026). I combine academic discipline with proven technical presentation skills, excelling at translating complex IT concepts into clear, actionable delivery strategies for diverse stakeholders.'
+  "I'm a BS Information Technology graduate from the University of Cebu – Banilad (2022–2026) who works on both sides of software quality: building interfaces and testing them. I've worked as a QA Engineer and Front-End Web Developer at VERPTO, served as QA Lead Intern at N-Compass TV, and built AI-powered web and mobile apps for competitions across the Philippines and Southeast Asia. I enjoy turning complex technical ideas into clear, practical delivery for clients and teams."
+
+export const ABOUT_FACTS = [
+  { icon: 'fa-map-marker-alt', label: 'Based in', value: 'Cebu City, Philippines' },
+  { icon: 'fa-graduation-cap', label: 'Education', value: 'BS Information Technology, University of Cebu – Banilad' },
+  { icon: 'fa-vial', label: 'Focus', value: 'QA automation & web development' },
+  { icon: 'fa-trophy', label: 'Recognition', value: 'LAMBO 2026 and PSITE Innovation Challenge champion' },
+]
 
 export const COMPETENCIES = [
-  'Technical Communication',
-  'Critical Attention to Detail',
-  'Strategic Test Planning',
-  'Risk-Based Testing',
-  'Rapid Problem-Solving',
-  'Full-Stack Development',
+  { icon: 'fa-comments', title: 'Technical Communication', desc: 'Turning complex IT concepts into clear, actionable delivery.' },
+  { icon: 'fa-search', title: 'Critical Attention to Detail', desc: 'Precise defect triage and detailed bug reporting.' },
+  { icon: 'fa-clipboard-list', title: 'Strategic Test Planning', desc: 'Test plans and cases for functional, regression, and system testing.' },
+  { icon: 'fa-shield-alt', title: 'Risk-Based Testing', desc: 'Test reports that support release-readiness decisions.' },
+  { icon: 'fa-bolt', title: 'Rapid Problem-Solving', desc: 'Hackathon-paced debugging and delivery under pressure.' },
+  { icon: 'fa-layer-group', title: 'Full-Stack Development', desc: 'React, TypeScript, C#, and Spring Boot across web and mobile.' },
 ]
 
 export const STATS = [

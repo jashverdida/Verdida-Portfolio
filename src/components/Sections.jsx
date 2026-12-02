@@ -5,7 +5,7 @@ import HorizontalGallery from './HorizontalGallery'
 import { useTypewriter, useCountUp } from '../hooks'
 import {
   TYPING_TEXTS, HERO_BLURB, ABOUT_QUOTE, ABOUT_TEXT, COMPETENCIES,
-  STATS, TIMELINE, TECH_GROUPS, PROJECTS, CONTACT,
+  STATS, TIMELINE, TECH_GROUPS, PROJECTS, CONTACT, ABOUT_FACTS,
 } from '../data'
 
 const fadeUp = {
@@ -130,22 +130,53 @@ function StatItem({ stat }) {
 export function About() {
   return (
     <section id="about" className="deck-section bg-deep/55">
-      <div className="mx-auto w-full max-w-5xl px-5 pt-16">
-        <SectionTitle title="About Me" subtitle={<i>{ABOUT_QUOTE}</i>} />
-        <motion.p {...fadeUp} className="mx-auto max-w-3xl text-center text-sm leading-relaxed text-muted md:text-base">
-          {ABOUT_TEXT}
-        </motion.p>
-        <motion.div {...fadeUp} className="mt-8">
-          <h3 className="mb-4 text-center font-head text-lg font-semibold">Core Competencies</h3>
-          <ul className="mx-auto grid max-w-2xl grid-cols-2 gap-3 md:grid-cols-3">
-            {COMPETENCIES.map((c) => (
-              <li key={c} className="glass glow-border flex items-center gap-2.5 rounded-xl px-4 py-3 text-xs font-medium md:text-sm">
-                <i className="fas fa-check-circle text-accent3" />
-                {c}
+      <div className="mx-auto w-full max-w-5xl px-5 pb-12 pt-20">
+        <SectionTitle title="About Me" />
+
+        <div className="grid gap-6 md:grid-cols-[1.25fr_1fr] md:gap-8">
+          <motion.div {...fadeUp} className="space-y-5">
+            <p className="text-sm leading-relaxed text-muted md:text-base">{ABOUT_TEXT}</p>
+            <blockquote className="border-l-2 border-accent pl-4 text-sm italic leading-relaxed text-main/80 md:text-base">
+              {ABOUT_QUOTE}
+            </blockquote>
+          </motion.div>
+
+          <motion.ul {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.08 }} className="glass glow-border divide-y divide-main/10 rounded-3xl px-5">
+            {ABOUT_FACTS.map((f) => (
+              <li key={f.label} className="flex items-start gap-3 py-3.5">
+                <i className={`fas ${f.icon} mt-1 w-4 text-center text-sm text-accent`} />
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">{f.label}</p>
+                  <p className="text-sm font-medium leading-snug">{f.value}</p>
+                </div>
               </li>
             ))}
-          </ul>
-        </motion.div>
+          </motion.ul>
+        </div>
+
+        <div className="mt-12">
+          <h3 className="mb-5 text-center font-head text-lg font-semibold md:text-xl">Core Competencies</h3>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {COMPETENCIES.map((c, i) => (
+              <motion.div
+                key={c.title}
+                {...fadeUp}
+                transition={{ ...fadeUp.transition, duration: 0.35, delay: (i % 3) * 0.06 }}
+                className="glass glow-border group relative overflow-hidden rounded-2xl p-5"
+              >
+                <span className="absolute right-4 top-3 font-head text-4xl font-extrabold text-main/[0.06] transition-colors duration-300 group-hover:text-accent/20">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/12 text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
+                  <i className={`fas ${c.icon}`} />
+                </span>
+                <h4 className="mt-4 font-head text-sm font-bold md:text-base">{c.title}</h4>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted md:text-[13px]">{c.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
         <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
           {STATS.map((s) => <StatItem key={s.label} stat={s} />)}
         </div>
