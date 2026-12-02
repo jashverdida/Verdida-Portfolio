@@ -69,7 +69,7 @@ export default function App() {
         <Projects />
         <Achievements />
         <AwardsWall />
-        <Contact onToast={showToast} />
+        <Contact onToast={showToast} onNavigate={navigate} onPreviewResume={() => setResumeOpen(true)} />
       </main>
 
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
