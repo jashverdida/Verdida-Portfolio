@@ -218,6 +218,13 @@ export const PROJECTS = [
     desc: 'A C#-based web platform centralizing video game reviews where users earn XP points, rate, and comment — with role-based access, customizable profiles, and admin moderation tools.',
     link: '#',
   },
+  {
+    name: 'Jeswelry', year: '2026', icon: 'fa-gem',
+    gradient: 'linear-gradient(135deg, #6a1b4d, #d4a574)',
+    tech: ['React', 'TypeScript', 'Tailwind CSS v4', 'Zustand', 'Supabase'],
+    desc: 'A full-stack fine jewelry e-commerce storefront and boutique admin portal featuring catalog pagination, inventory CRUD, and GCash/InstaPay QR checkout flows. Modular state management and role-based access across guest, user, and admin tiers, with end-to-end validation of cart, checkout, and order lifecycle edge cases.',
+    link: '#',
+  },
 ]
 
 // Featured milestones for the horizontal achievements slider.
