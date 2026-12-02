@@ -1,5 +1,5 @@
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { AnimatePresence, motion, useInView } from 'framer-motion'
 import { SectionTitle } from './Chrome'
 import HorizontalGallery from './HorizontalGallery'
 import { useTypewriter, useCountUp } from '../hooks'
@@ -147,48 +147,128 @@ const typeTone = {
   org: 'bg-accent3/15 text-accent3',
 }
 
-export function Experience() {
+export function Experience({ onNavigate, onPreviewResume }) {
+  const [sel, setSel] = useState(0)
+  const n = TIMELINE.length
+  const item = TIMELINE[sel]
+  const onCta = () => (item.cta.target === 'resume' ? onPreviewResume() : onNavigate(item.cta.target))
+  const onKey = (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); setSel((v) => Math.min(v + 1, n - 1)) }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); setSel((v) => Math.max(v - 1, 0)) }
+  }
+
   return (
     <section id="experience" className="deck-section">
-      <div className="mx-auto w-full max-w-4xl px-5 pt-16">
+      <div className="mx-auto w-full max-w-5xl px-5 pb-12 pt-20">
         <SectionTitle title="Experience & Education" subtitle="My professional journey and academic background" />
-        <div className="relative space-y-5 before:absolute before:bottom-2 before:left-[22px] before:top-2 before:w-px before:bg-gradient-to-b before:from-accent before:via-accent2 before:to-accent3 md:space-y-6">
-          {TIMELINE.map((item, i) => (
-            <motion.div
-              key={item.title}
-              {...fadeUp}
-              transition={{ ...fadeUp.transition, delay: i * 0.12 }}
-              className="relative flex gap-5 pl-1"
+
+        {/* Horizontal timeline */}
+        <div role="tablist" aria-label="Experience and education" onKeyDown={onKey} className="relative mb-6 flex">
+          <div className="absolute top-5 h-px bg-main/15" style={{ left: `${50 / n}%`, right: `${50 / n}%` }} />
+          <div
+            className="absolute top-5 h-px bg-gradient-to-r from-accent to-accent2 transition-[width] duration-500"
+            style={{ left: `${50 / n}%`, width: `${(sel / (n - 1)) * (100 - 100 / n)}%` }}
+          />
+          {TIMELINE.map((t, i) => (
+            <button
+              key={t.title}
+              type="button"
+              role="tab"
+              aria-selected={i === sel}
+              tabIndex={i === sel ? 0 : -1}
+              onClick={() => setSel(i)}
+              className="group relative z-10 flex flex-1 flex-col items-center gap-2 px-1 text-center"
             >
-              <div className={`z-10 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full shadow-[0_0_16px_var(--glow)] ${markerTone[item.type]}`}>
-                <i className={`fas ${item.icon} text-sm`} />
-              </div>
-              <div className="glass glow-border flex-1 rounded-2xl p-5">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <h3 className="font-head text-base font-semibold md:text-lg">{item.title}</h3>
-                    <p className="mt-0.5 text-sm text-muted">
-                      <i className={`fas ${item.orgIcon} mr-1.5 text-accent`} />
-                      {item.org}
-                    </p>
-                  </div>
-                  <span className="rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">{item.period}</span>
-                </div>
-                <ul className="mt-3 space-y-1 text-xs text-muted md:text-sm">
-                  {item.points.map((p) => (
-                    <li key={p} className="flex gap-2">
-                      <span className="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-accent" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-                <span className={`mt-3 inline-block rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider ${typeTone[item.type]}`}>
-                  {item.typeLabel}
-                </span>
-              </div>
-            </motion.div>
+              <span
+                className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+                  i === sel
+                    ? 'scale-110 border-accent bg-accent text-white shadow-[0_0_20px_var(--glow)]'
+                    : i < sel
+                      ? 'border-accent/60 bg-page text-accent'
+                      : 'border-main/20 bg-page text-muted group-hover:border-accent/50 group-hover:text-accent'
+                }`}
+              >
+                <i className={`fas ${t.icon} text-sm`} />
+              </span>
+              <span className={`hidden text-xs font-semibold leading-tight transition-colors md:block ${i === sel ? 'text-main' : 'text-muted'}`}>
+                {t.title}
+              </span>
+              <span className={`hidden text-[11px] md:block ${i === sel ? 'text-accent' : 'text-muted/70'}`}>{t.period}</span>
+            </button>
           ))}
         </div>
+
+        {/* Detail card */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={sel}
+            role="tabpanel"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22 }}
+            className="glass glow-border rounded-3xl p-6 md:p-8"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="flex items-center gap-4">
+                <span className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl shadow-[0_0_16px_var(--glow)] ${markerTone[item.type]}`}>
+                  <i className={`fas ${item.icon}`} />
+                </span>
+                <div>
+                  <span className={`inline-block rounded-md px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${typeTone[item.type]}`}>
+                    {item.typeLabel}
+                  </span>
+                  <h3 className="mt-1 font-head text-lg font-bold md:text-xl">{item.title}</h3>
+                  <p className="text-sm text-muted">
+                    <i className={`fas ${item.orgIcon} mr-1.5 text-accent`} />
+                    {item.org}
+                  </p>
+                </div>
+              </div>
+              <span className="rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">{item.period}</span>
+            </div>
+
+            <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-muted">
+              {item.points.map((pt) => (
+                <li key={pt} className="flex gap-3">
+                  <i className="fas fa-check mt-1.5 text-[10px] text-accent" />
+                  {pt}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-main/10 pt-5">
+              <button
+                type="button"
+                onClick={onCta}
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_8px_28px_var(--glow)]"
+              >
+                {item.cta.label} <i className="fas fa-arrow-right text-xs" />
+              </button>
+              <div className="flex items-center gap-2 text-xs text-muted">
+                <button
+                  type="button"
+                  aria-label="Previous"
+                  disabled={sel === 0}
+                  onClick={() => setSel(sel - 1)}
+                  className="glass flex h-9 w-9 items-center justify-center rounded-full transition-opacity disabled:opacity-30"
+                >
+                  <i className="fas fa-chevron-left" />
+                </button>
+                <span className="tabular-nums">{sel + 1} / {n}</span>
+                <button
+                  type="button"
+                  aria-label="Next"
+                  disabled={sel === n - 1}
+                  onClick={() => setSel(sel + 1)}
+                  className="glass flex h-9 w-9 items-center justify-center rounded-full transition-opacity disabled:opacity-30"
+                >
+                  <i className="fas fa-chevron-right" />
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   )
@@ -205,35 +285,37 @@ const toneColor = {
 export function TechStack() {
   return (
     <section id="skills" className="deck-section bg-deep/55">
-      <div className="mx-auto w-full max-w-5xl px-5 pt-16">
-        <SectionTitle title="My Tech Stack" subtitle="Technologies and tools I work with — slide through each category" />
-        <HorizontalGallery ariaLabel="Tech stack categories">
-          {TECH_GROUPS.map((group) => (
-            <div key={group.title} className="w-full px-1 md:px-12">
-              <div className="glass glow-border mx-auto max-w-3xl rounded-3xl p-6 md:p-8">
-                <div className="mb-6 flex items-center justify-center gap-4">
-                  <span className="h-px w-12 bg-gradient-to-r from-transparent to-accent/60" />
-                  <h3 className="font-head text-lg font-semibold md:text-xl">
-                    <i className={`fas ${group.icon} mr-2 text-accent`} />
-                    {group.title}
-                  </h3>
-                  <span className="h-px w-12 bg-gradient-to-l from-transparent to-accent/60" />
-                </div>
-                <div className="flex flex-wrap justify-center gap-3">
-                  {group.items.map((t) => (
-                    <div
-                      key={t.name}
-                      className="glass flex w-24 flex-col items-center gap-2 rounded-2xl py-4 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_8px_24px_var(--glow)]"
-                    >
-                      <i className={`${t.icon} text-2xl ${toneColor[group.tone]}`} />
-                      <span className="text-[11px] font-medium text-muted">{t.name}</span>
-                    </div>
-                  ))}
-                </div>
+      <div className="mx-auto w-full max-w-6xl px-5 pb-12 pt-20">
+        <SectionTitle title="My Tech Stack" subtitle="Technologies and tools I work with" />
+        <div className="grid gap-5 md:grid-cols-2">
+          {TECH_GROUPS.map((group, gi) => (
+            <motion.div
+              key={group.title}
+              {...fadeUp}
+              transition={{ ...fadeUp.transition, duration: 0.4, delay: (gi % 2) * 0.08 }}
+              className="glass glow-border rounded-3xl p-5 md:p-6"
+            >
+              <h3 className="mb-4 flex items-center gap-3 font-head text-base font-semibold md:text-lg">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/12 text-accent">
+                  <i className={`fas ${group.icon} text-sm`} />
+                </span>
+                {group.title}
+                <span className="ml-auto text-xs font-medium text-muted">{group.items.length}</span>
+              </h3>
+              <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-3 lg:grid-cols-5">
+                {group.items.map((t) => (
+                  <div
+                    key={t.name}
+                    className="glass flex flex-col items-center gap-1.5 rounded-xl px-1 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_8px_24px_var(--glow)]"
+                  >
+                    <i className={`${t.icon} text-xl ${toneColor[group.tone] ?? 'text-accent2'}`} />
+                    <span className="text-center text-[11px] font-medium leading-tight text-muted">{t.name}</span>
+                  </div>
+                ))}
               </div>
-            </div>
+            </motion.div>
           ))}
-        </HorizontalGallery>
+        </div>
       </div>
     </section>
   )

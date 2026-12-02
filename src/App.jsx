@@ -64,7 +64,7 @@ export default function App() {
       <main ref={deckRef} onScroll={onDeckScroll} className="deck relative z-10">
         <Hero onNavigate={navigate} onPreviewResume={() => setResumeOpen(true)} />
         <About />
-        <Experience />
+        <Experience onNavigate={navigate} onPreviewResume={() => setResumeOpen(true)} />
         <TechStack />
         <Projects />
         <Achievements />

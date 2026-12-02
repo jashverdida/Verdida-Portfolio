@@ -47,24 +47,39 @@ export const STATS = [
 
 export const TIMELINE = [
   {
-    icon: 'fa-briefcase', type: 'work', typeLabel: 'Work Experience',
-    title: 'Quality Assurance Intern', org: 'N-Compass TV', orgIcon: 'fa-building',
-    period: 'Jan 2026 – May 2026',
+    icon: 'fa-laptop-code', type: 'work', typeLabel: 'Work Experience',
+    title: 'QA Engineer & Front-End Web Developer', org: 'VERPTO', orgIcon: 'fa-building',
+    period: 'Feb 2026 – Sep 2026',
     points: [
-      'Quality Assurance & functional testing across platform features',
-      'System Validation to ensure software reliability',
-      'Defect Tracking and detailed bug reporting',
+      'Designed and executed comprehensive test plans and test cases for functional, regression, and system testing, ensuring rigorous quality validation across web applications.',
+      'Leveraged front-end engineering expertise (utilizing frameworks like React and TypeScript) to rapidly identify, document, and report UI/UX defects directly at the code level, reducing debugging time.',
+      'Conducted thorough quality validation and prepared detailed test reports, maintaining clear documentation to support release-readiness decisions.',
+      'Bridged the gap between development and quality assurance by building and testing responsive user interfaces, ensuring cross-browser stability and seamless application performance before production deployment.',
     ],
+    cta: { label: 'View my projects', target: 'projects' },
+  },
+  {
+    icon: 'fa-briefcase', type: 'work', typeLabel: 'Internship',
+    title: 'Quality Assurance Lead Intern', org: 'N-Compass TV', orgIcon: 'fa-building',
+    period: 'Jan 2026 – Jun 2026',
+    points: [
+      'Designed and executed 50+ automated UI and end-to-end test scripts using Playwright and TypeScript, ensuring cross-browser stability before production release.',
+      'Accelerated test creation, refactoring, and debugging workflows by utilizing AI coding assistants (Cursor/Copilot), ensuring high code quality and reliability.',
+      'Integrated automated test reporting into deployment workflows utilizing Hermes and Kiwi TCMS to centralize metrics and support release-readiness decisions.',
+      'Standardized the defect tracking and ticket triaging workflow by establishing bug reporting templates and managing issue lifecycles in Jira and Plane, reducing ticket triaging time by 15%.',
+    ],
+    cta: { label: 'See the internship highlight', target: 'achievements' },
   },
   {
     icon: 'fa-vial', type: 'work', typeLabel: 'Project Experience',
-    title: 'QA Tester & Systems Validator', org: 'Competitive & Academic Projects', orgIcon: 'fa-folder-open',
+    title: 'QA Tester & Automation Validator', org: 'Competitive & Academic Projects', orgIcon: 'fa-folder-open',
     period: 'Aug 2023 – Dec 2025',
     points: [
-      'Coordinated rapid Agile sprint cycles alongside a primary development partner, authoring and executing manual test cases for iterative web and mobile applications.',
-      'Managed end-to-end defect tracking and triaged critical UI/UX bugs, utilizing SQL queries to validate backend relational database integrity across multiple independent platforms.',
-      'Standardized QA pipelines and high-velocity regression testing frameworks that laid the technical foundation for zero-defect deployments, directly culminating in championship-winning AI applications at LAMBO 2026 and the PSITE Innovation Challenge.',
+      'Coordinated rapid Agile sprint cycles alongside development partner Eijay Pepito, engineering high-velocity regression testing frameworks for iterative web and mobile applications.',
+      'Validated application behavior across data layers utilizing SQL queries to verify backend relational database integrity across multiple independent platforms.',
+      'Standardized scalable automation pipelines and reusable design patterns that laid the technical foundation for zero-defect deployments, directly culminating in championship-winning AI applications at LAMBO 2026 and the PSITE Innovation Challenge.',
     ],
+    cta: { label: 'See the projects I tested', target: 'projects' },
   },
   {
     icon: 'fa-code', type: 'work', typeLabel: 'Project Experience',
@@ -75,12 +90,14 @@ export const TIMELINE = [
       'Integrated and deployed advanced AI models, including Gemma 4 and GPT-4o-mini, directly into application pipelines for automated video captioning, financial data extraction, and NLP-based chat escalation.',
       'Built and documented robust REST APIs and zero-temperature LLM workflows, ensuring seamless data synchronization between frontend user interfaces and backend relational databases.',
     ],
+    cta: { label: 'View my projects', target: 'projects' },
   },
   {
     icon: 'fa-graduation-cap', type: 'edu', typeLabel: 'Education',
     title: 'BS Information Technology', org: 'University of Cebu – Banilad', orgIcon: 'fa-university',
     period: 'Aug 2022 – 2026',
     points: ['Relevant Coursework: Systems Analysis, Database Management, IT Project Management'],
+    cta: { label: 'Preview my resume', target: 'resume' },
   },
   {
     icon: 'fa-users', type: 'org', typeLabel: 'Leadership',
@@ -90,6 +107,7 @@ export const TIMELINE = [
       'Auditor — Financial oversight and record management (2023)',
       'Volunteer Associate — Active community involvement (2024–2025)',
     ],
+    cta: { label: 'See my awards', target: 'awards' },
   },
 ]
 
@@ -233,9 +251,9 @@ export const PROJECTS = [
 export const FEATURED_MILESTONES = [
   {
     rank: 'IT Internship', tone: 'blue', icon: 'fa-laptop-code',
-    title: 'N-Compass TV — Quality Assurance & Frontend',
+    title: 'N-Compass TV — QA Lead Intern',
     org: 'N-Compass TV',
-    year: 'Jan – May 2026',
+    year: 'Jan – Jun 2026',
     desc: 'Quality Assurance and frontend internship: functional testing across platform features, system validation for software reliability, and detailed defect tracking for broadcast platform software.',
     image: '/images/internship.jpg',
     tags: ['Quality Assurance', 'Frontend', 'System Validation'],
@@ -399,7 +417,7 @@ export const ACHIEVEMENTS = [
   { category: 'competitions', rank: 'Participant', tone: 'participant', icon: 'fa-globe', title: 'SEA-CICSIC Innovation Competition', org: 'Malaysia — Southeast Asia', year: '2026', desc: 'Premier global innovation event in Malaysia designing scalable technical solutions for regional challenges.' },
   { category: 'competitions', rank: 'Participant', tone: 'participant', icon: 'fa-leaf', title: 'Climate LaunchPad', org: 'Global Green Business Competition', year: '2026', desc: 'Global green business competition pitching scalable, sustainability-focused innovations.' },
   { category: 'competitions', rank: 'Participant', tone: 'participant', icon: 'fa-code', title: 'SIKAPTala National CS Hackathon', org: 'National Competition', year: '2026', desc: 'Nationwide CS hackathon building ELIXER using rapid prototyping under strict deadlines.' },
-  { category: 'leadership', rank: 'Intern', tone: 'work', icon: 'fa-laptop-code', title: 'Quality Assurance Intern', org: 'N-Compass TV', year: 'Jan – May 2026', desc: 'QA, system validation, and defect tracking for broadcast platform software.' },
+  { category: 'leadership', rank: 'Intern', tone: 'work', icon: 'fa-laptop-code', title: 'Quality Assurance Lead Intern', org: 'N-Compass TV', year: 'Jan – Jun 2026', desc: 'QA, system validation, and defect tracking for broadcast platform software.' },
   { category: 'leadership', rank: 'Leader', tone: 'org', icon: 'fa-handshake', title: 'Auditor & Volunteer Associate', org: 'PSITS – Banilad Chapter', year: '2023 – 2025', desc: 'Financial oversight as Auditor and active community involvement as Volunteer Associate.', image: '/images/psits.jpg' },
   { category: 'workshops', icon: 'fa-robot', title: 'ASEAN AI Hackathon', org: 'Regional Program', year: 'Apr – Jul 2026', desc: 'Intensive ASEAN AI hackathon and training program.', image: '/images/asean.jpg' },
   { category: 'workshops', icon: 'fa-city', title: "Lambo 2026: Cebu's AI Business Summit", org: 'Cebu AI Summit', year: 'Jun 2026', desc: 'AI business summit exploring industry trends and innovation ecosystems.' },

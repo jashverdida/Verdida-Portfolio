@@ -1,7 +1,6 @@
 import { useState, useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { SectionTitle } from './Chrome'
-import HorizontalGallery from './HorizontalGallery'
 import { FEATURED_MILESTONES, ACHIEVEMENTS, ACHIEVEMENT_STATS, ACHIEVEMENT_FILTERS } from '../data'
 
 const milestoneTone = {
@@ -49,66 +48,103 @@ const milestoneTone = {
   },
 }
 
-/* ============ FEATURED MILESTONES (horizontal slider) ============ */
+/* ============ FEATURED MILESTONES (trophy vault) ============
+   One large champion card beside two stacked columns of smaller cards.
+   The rest of the milestones sit behind a "show all" toggle. */
+const VAULT = {
+  main: ['Lambo 2026', 'N-Compass TV'],
+  left: ['PSITE CV', 'ASEAN AI'],
+  right: ['ICT Congress', 'CodeKada'],
+}
+const matchKey = (m, key) => m.title.includes(key)
+
+function MilestoneCard({ m, featured = false }) {
+  const tone = milestoneTone[m.tone]
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.3 }}
+      className="glass glow-border relative flex flex-col overflow-hidden rounded-3xl p-4 md:p-5"
+    >
+      <div className={`relative mb-4 overflow-hidden rounded-2xl border border-main/10 ${featured ? 'aspect-[16/10]' : 'aspect-video'}`}>
+        {m.image ? (
+          <img src={m.image} alt={m.title} loading="lazy" className="h-full w-full object-cover" />
+        ) : (
+          <div className={`absolute inset-0 flex items-center justify-center bg-gradient-to-br ${tone.gradient}`}>
+            <i className={`fas ${m.icon} text-4xl ${tone.icon}`} />
+          </div>
+        )}
+        <span className={`absolute right-3 top-3 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-md ${tone.badge}`}>
+          {m.rank}
+        </span>
+      </div>
+
+      <div className="flex items-center gap-3">
+        <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center bg-gradient-to-br from-accent to-accent2 text-white [clip-path:polygon(50%_0%,100%_25%,100%_75%,50%_100%,0%_75%,0%_25%)]">
+          <i className={`fas ${m.icon} text-sm`} />
+        </span>
+        <div className="min-w-0">
+          <h3 className={`font-head font-bold leading-snug ${featured ? 'text-lg md:text-xl' : 'text-sm md:text-base'}`}>{m.title}</h3>
+          <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-accent">{m.year}</p>
+        </div>
+      </div>
+
+      <p className="mt-3 text-xs leading-relaxed text-muted md:text-[13px]">{m.desc}</p>
+      <p className="mt-3 text-xs font-medium text-muted/80">
+        <i className="fas fa-building mr-1.5 text-accent" />
+        {m.org}
+      </p>
+    </motion.article>
+  )
+}
+
 export function Achievements() {
+  const [showAll, setShowAll] = useState(false)
+  const pick = (keys) => keys.map((k) => FEATURED_MILESTONES.find((m) => matchKey(m, k))).filter(Boolean)
+  const main = pick(VAULT.main)
+  const left = pick(VAULT.left)
+  const right = pick(VAULT.right)
+  const shown = new Set([...main, ...left, ...right])
+  const rest = FEATURED_MILESTONES.filter((m) => !shown.has(m))
+
   return (
     <section id="achievements" className="deck-section bg-deep/55">
-      <div className="mx-auto w-full max-w-6xl px-5 pt-16">
-        <SectionTitle title="Milestones" subtitle="Signature achievements — slide through the journey" />
-        <HorizontalGallery ariaLabel="Featured milestones" autoPlay>
-          {FEATURED_MILESTONES.map((m) => {
-            const tone = milestoneTone[m.tone]
-            return (
-              <div key={m.title} className="w-full px-1 md:px-14">
-                <article
-                  className={`glass glow-border mx-auto grid max-w-4xl gap-6 rounded-3xl p-6 transition-transform duration-500 hover-scale-101 md-grid-cols-custom md:items-center md:gap-8 md:p-8 ${tone.glow}`}
-                >
-                  {/* Image placeholder — swap the inner div for an <img className="h-full w-full object-cover" /> */}
-                  <div className="relative milestone-aspect overflow-hidden rounded-2xl border border-main/10">
-                    {m.image ? (
-                      <img
-                        src={m.image}
-                        alt={m.title}
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      <>
-                        <div className={`absolute inset-0 ${tone.gradient}`} />
-                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                          <i className={`fas ${m.icon} text-5xl ${tone.icon}`} />
-                          <span className="rounded-full border border-main/15 px-3 py-1 text-[11px] font-medium tracking-wide text-muted">
-                            <i className="fas fa-image mr-1.5" />
-                            photo coming soon
-                          </span>
-                        </div>
-                      </>
-                    )}
-                    <div className="absolute bottom-0 left-0 right-0 h-16 overlay-gradient-top" />
-                  </div>
+      <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-20">
+        <SectionTitle title="Milestones" subtitle="Competitions, internships, and recognition along the way" />
 
-                  <div>
-                    <span className={`inline-block rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-widest ${tone.badge}`}>
-                      {m.rank}
-                    </span>
-                    <h3 className="mt-4 font-head text-xl font-bold leading-snug md:text-2xl">{m.title}</h3>
-                    <p className="mt-1.5 text-sm font-medium text-muted">
-                      <i className="fas fa-building mr-1.5 text-accent" />
-                      {m.org}
-                      <span className="mx-2 text-muted/50">•</span>
-                      {m.year}
-                    </p>
-                    <p className="mt-4 text-sm leading-relaxed text-muted">{m.desc}</p>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {m.tags.map((t) => (
-                        <span key={t} className="glass rounded-full px-3 py-1 text-[11px] font-semibold text-accent">{t}</span>
-                      ))}
-                    </div>
-                  </div>
-                </article>
-              </div>
-            )
-          })}
-        </HorizontalGallery>
+        <div className="flex flex-col items-start gap-5 lg:flex-row">
+          <div className="flex w-full min-w-0 flex-col gap-5 lg:flex-[2_1_0]">
+            {main.map((m, i) => <MilestoneCard key={m.title} m={m} featured={i === 0} />)}
+          </div>
+          <div className="flex w-full min-w-0 flex-col gap-5 sm:flex-row lg:flex-[2_1_0]">
+            <div className="flex min-w-0 flex-1 flex-col gap-5">
+              {left.map((m) => <MilestoneCard key={m.title} m={m} />)}
+            </div>
+            <div className="flex min-w-0 flex-1 flex-col gap-5">
+              {right.map((m) => <MilestoneCard key={m.title} m={m} />)}
+            </div>
+          </div>
+        </div>
+
+        {showAll && (
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {rest.map((m) => <MilestoneCard key={m.title} m={m} />)}
+          </div>
+        )}
+
+        <div className="mt-8 text-center">
+          <button
+            type="button"
+            onClick={() => setShowAll((v) => !v)}
+            aria-expanded={showAll}
+            className="glass glow-border inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-accent transition-transform duration-300 hover:-translate-y-0.5"
+          >
+            {showAll ? 'Show fewer' : `Show all ${FEATURED_MILESTONES.length} milestones`}
+            <i className={`fas fa-chevron-${showAll ? 'up' : 'down'} text-xs`} />
+          </button>
+        </div>
       </div>
     </section>
   )
