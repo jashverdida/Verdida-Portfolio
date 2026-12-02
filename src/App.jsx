@@ -57,6 +57,7 @@ export default function App() {
         light={light}
         onToggleTheme={() => setLight(!light)}
         onNavigate={navigate}
+        onPreviewResume={() => setResumeOpen(true)}
       />
       <SectionDots active={active} onNavigate={navigate} />
 

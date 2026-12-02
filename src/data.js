@@ -6,8 +6,8 @@ export const SECTIONS = [
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Tech Stack' },
   { id: 'projects', label: 'Projects' },
-  { id: 'achievements', label: 'Achievements' },
-  { id: 'awards', label: 'Awards Wall' },
+  { id: 'achievements', label: 'Milestones' },
+  { id: 'awards', label: 'Awards' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -16,7 +16,8 @@ export const NAV_LINKS = [
   { href: '#experience', label: 'Experience', icon: 'fa-briefcase' },
   { href: '#skills', label: 'Tech Stack', icon: 'fa-code' },
   { href: '#projects', label: 'Projects', icon: 'fa-folder-open' },
-  { href: '#achievements', label: 'Achievements', icon: 'fa-trophy' },
+  { href: '#achievements', label: 'Milestones', icon: 'fa-trophy' },
+  { href: '#awards', label: 'Awards', icon: 'fa-medal' },
 ]
 
 export const TYPING_TEXTS = ['QA Lead', 'QA Engineer', 'QA Analyst', 'Software Engineer', 'Software Developer', 'Application Developer', 'Web Developer', 'Full-Stack Developer']

@@ -326,3 +326,9 @@ input:focus-visible, textarea:focus-visible { outline: none; }
 .light [class*="text-slate-300"]  { color: #475569; }
 .light [class*="text-emerald-300"]{ color: #047857; }
 .light [class*="text-pink-300"]   { color: #be185d; }
+
+/* The scrolling deck is focusable in Chrome; don't draw a focus ring around the whole page */
+.deck:focus, .deck:focus-visible { outline: none; }
+
+/* Navbar: no border at all once scrolled; the shadow separates it from the page */
+.nav-scrolled { border: 0; border-radius: 0; }

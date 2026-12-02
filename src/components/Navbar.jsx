@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { NAV_LINKS } from '../data'
+import { CONTACT, NAV_LINKS } from '../data'
 
-export default function Navbar({ active, scrolled, light, onToggleTheme, onNavigate }) {
+export default function Navbar({ active, scrolled, light, onToggleTheme, onNavigate, onPreviewResume }) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -22,11 +22,11 @@ export default function Navbar({ active, scrolled, light, onToggleTheme, onNavig
       <nav
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? 'glass shadow-lg shadow-black/20'
+            ? 'glass nav-scrolled shadow-lg shadow-black/20'
             : 'bg-transparent hover:bg-deep/70 hover:shadow-lg hover:shadow-black/20 hover:backdrop-blur-xl'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+        <div className={`mx-auto flex max-w-6xl items-center justify-between px-5 transition-all duration-300 ${scrolled ? 'h-14' : 'h-16'}`}>
           <a href="#hero" onClick={(e) => go(e, '#hero')} className="font-head text-xl font-bold tracking-tight">
             Jashmine.<span className="text-accent">Dev</span>
           </a>
@@ -85,24 +85,60 @@ export default function Navbar({ active, scrolled, light, onToggleTheme, onNavig
       {/* Mobile overlay */}
       <div
         aria-hidden={!open}
-        className={`glass fixed inset-0 z-30 flex items-center justify-center transition-all duration-400 lg:hidden ${
+        className={`fixed inset-0 z-30 flex flex-col items-center justify-center bg-deep/95 px-8 backdrop-blur-xl transition-all duration-400 lg:hidden ${
           open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
-        <ul className="space-y-6 text-center">
-          {[...NAV_LINKS, { href: '#contact', label: 'Contact', icon: 'fa-envelope' }].map((l, i) => (
-            <li
-              key={l.href}
-              style={{ transitionDelay: open ? `${i * 60}ms` : '0ms' }}
-              className={`transition-all duration-400 ${open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
-            >
-              <a href={l.href} onClick={(e) => go(e, l.href)} className="font-head text-2xl font-semibold text-main hover:text-accent">
-                <i className={`fas ${l.icon} mr-3 text-accent`} />
-                {l.label}
-              </a>
-            </li>
-          ))}
+        <ul className="w-full max-w-xs space-y-1">
+          {[...NAV_LINKS, { href: '#contact', label: 'Contact', icon: 'fa-envelope' }].map((l, i) => {
+            const isActive = active === l.href.slice(1)
+            return (
+              <li
+                key={l.href}
+                style={{ transitionDelay: open ? `${i * 50}ms` : '0ms' }}
+                className={`transition-all duration-400 ${open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
+              >
+                <a
+                  href={l.href}
+                  onClick={(e) => go(e, l.href)}
+                  className={`flex items-center gap-4 rounded-2xl px-4 py-3 font-head text-xl font-semibold transition-colors ${
+                    isActive ? 'bg-accent/15 text-accent' : 'text-main hover:bg-main/8 hover:text-accent'
+                  }`}
+                >
+                  <i className={`fas ${l.icon} w-6 text-center text-base text-accent`} />
+                  {l.label}
+                </a>
+              </li>
+            )
+          })}
         </ul>
+
+        <div
+          style={{ transitionDelay: open ? '350ms' : '0ms' }}
+          className={`mt-8 flex flex-col items-center gap-5 transition-all duration-400 ${open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
+        >
+          <button
+            type="button"
+            onClick={() => { setOpen(false); onPreviewResume() }}
+            className="rounded-full border-2 border-accent px-6 py-2 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
+          >
+            <i className="fas fa-file-alt mr-2" /> Preview Resume
+          </button>
+          <div className="flex gap-3">
+            {CONTACT.socials.map((soc) => (
+              <a
+                key={soc.title}
+                href={soc.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={soc.title}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-main/15 text-muted transition-colors hover:border-accent hover:text-accent"
+              >
+                <i className={soc.icon} />
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     </>
   )
