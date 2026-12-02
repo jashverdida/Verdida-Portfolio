@@ -5,7 +5,7 @@ import HorizontalGallery from './HorizontalGallery'
 import { useTypewriter, useCountUp } from '../hooks'
 import {
   TYPING_TEXTS, HERO_BLURB, ABOUT_QUOTE, ABOUT_TEXT, COMPETENCIES,
-  STATS, TIMELINE, TECH_GROUPS, PROJECTS,
+  STATS, TIMELINE, TECH_GROUPS, PROJECTS, CONTACT,
 } from '../data'
 
 const fadeUp = {
@@ -27,9 +27,13 @@ export function Hero({ onNavigate, onPreviewResume }) {
           transition={{ duration: 0.7, delay: 0.3 }}
           className="max-w-xl text-center md:text-left"
         >
-          <h3 className="text-lg font-medium text-muted">Hello, I'm</h3>
-          <h1 className="font-head text-4xl font-bold tracking-tight md:text-6xl">Jashmine Verdida</h1>
-          <h2 className="mt-2 h-8 font-head text-xl font-semibold text-accent md:text-2xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-accent">Hello, I'm</p>
+          <h1 className="mt-2 font-head text-5xl font-extrabold leading-[1.05] tracking-tight md:text-7xl">
+            Jashmine
+            <br />
+            Verdida
+          </h1>
+          <h2 className="mt-4 h-8 font-head text-xl font-semibold text-accent md:text-2xl">
             {typed}
             <span className="typing-cursor">|</span>
           </h2>
@@ -58,6 +62,22 @@ export function Hero({ onNavigate, onPreviewResume }) {
               Preview Resume
             </button>
           </div>
+          <div className="mt-6 flex items-center justify-center gap-3 md:justify-start">
+            <span className="text-xs font-medium text-muted">Find me on</span>
+            {CONTACT.socials.map((soc) => (
+              <a
+                key={soc.title}
+                href={soc.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={soc.title}
+                title={soc.title}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-main/15 text-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+              >
+                <i className={soc.icon} />
+              </a>
+            ))}
+          </div>
         </motion.div>
 
         <motion.div
@@ -66,14 +86,13 @@ export function Hero({ onNavigate, onPreviewResume }) {
           transition={{ duration: 0.7, delay: 0.45 }}
           className="relative"
         >
-          <div className="spin-slow absolute -inset-3 rounded-full border-2 border-dashed border-accent/40" />
-          <div className="float-slow">
-            <img
-              src="/images/portfolio.JPG"
-              alt="Portrait of Jashmine Verdida"
-              className="h-52 w-52 rounded-full border-4 border-accent/60 object-cover shadow-[0_0_60px_var(--glow)] md:h-72 md:w-72"
-            />
-          </div>
+          <div className="absolute -inset-3 rounded-full border border-accent/30" />
+          <div className="absolute -inset-7 rounded-full border border-accent/10" />
+          <img
+            src="/images/portfolio.JPG"
+            alt="Portrait of Jashmine Verdida"
+            className="relative h-56 w-56 rounded-full border-4 border-accent/60 object-cover shadow-[0_0_60px_var(--glow)] md:h-80 md:w-80"
+          />
         </motion.div>
       </div>
 
