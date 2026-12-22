@@ -221,7 +221,7 @@ export const PROJECTS = [
     gradient: 'linear-gradient(135deg, #006064, #26c6da)',
     tech: ['Angular', 'C#', 'AI', 'SaaS'],
     desc: 'A credit-based B2B SaaS platform aggregating data across Google, web, and social channels to deliver standardized digital presence scores and AI-generated summaries for lead prioritization.',
-    link: '#',
+    link: 'https://prospect-analyzer.n-compass.online/login?returnUrl=%2F',
   },
   {
     name: 'O.L.E.A.', year: '2026', icon: 'fa-file-export',

@@ -162,23 +162,70 @@ export default function Contact({ onToast, onNavigate, onPreviewResume }) {
           </motion.form>
         </div>
 
-        <footer className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-main/10 pt-5 text-xs text-muted md:flex-row">
-          <p>© 2026 Jashmine Verdida. All Rights Reserved.</p>
-          <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-4 gap-y-1">
-            {NAV_LINKS.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={(e) => { e.preventDefault(); onNavigate(l.href.slice(1)) }}
-                className="transition-colors hover:text-accent"
-              >
-                {l.label}
-              </a>
-            ))}
-          </nav>
-          <button type="button" onClick={() => onNavigate('hero')} className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-accent">
-            Back to top <i className="fas fa-arrow-up text-[10px]" />
-          </button>
+        <footer className="mt-14 border-t border-main/10 pt-10">
+          <div className="grid gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
+            <div>
+              <p className="font-head text-xl font-bold tracking-tight">
+                Jashmine<span className="text-accent">.Dev</span>
+              </p>
+              <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted">
+                QA Engineer and Web Developer based in Cebu City, Philippines.
+              </p>
+              <div className="mt-4 flex gap-2.5">
+                {CONTACT.socials.map((soc) => (
+                  <a
+                    key={soc.title}
+                    href={soc.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={soc.title}
+                    title={soc.title}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-main/15 text-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+                  >
+                    <i className={soc.icon} />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <nav aria-label="Footer">
+              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Explore</h3>
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-1">
+                {[{ href: '#hero', label: 'Home' }, ...NAV_LINKS].map((l) => (
+                  <li key={l.href}>
+                    <a
+                      href={l.href}
+                      onClick={(e) => { e.preventDefault(); onNavigate(l.href.slice(1)) }}
+                      className="transition-colors hover:text-accent"
+                    >
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div>
+              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Get in touch</h3>
+              <ul className="space-y-2 text-sm">
+                <li><a href={`mailto:${CONTACT.email}`} className="break-all transition-colors hover:text-accent">{CONTACT.email}</a></li>
+                <li><a href={`tel:${CONTACT.phoneHref}`} className="transition-colors hover:text-accent">{CONTACT.phone}</a></li>
+                <li>
+                  <button type="button" onClick={onPreviewResume} className="transition-colors hover:text-accent">
+                    Preview resume
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-main/10 py-5 text-xs text-muted md:flex-row">
+            <p>© 2026 Jashmine Verdida. All Rights Reserved.</p>
+            <p className="text-muted/80">Built with React, Vite &amp; Tailwind CSS</p>
+            <button type="button" onClick={() => onNavigate('hero')} className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-accent">
+              Back to top <i className="fas fa-arrow-up text-[10px]" />
+            </button>
+          </div>
         </footer>
       </div>
     </section>
