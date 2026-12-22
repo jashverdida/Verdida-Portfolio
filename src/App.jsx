@@ -64,7 +64,7 @@ export default function App() {
       {/* The vertical deck — each child section snaps to the viewport */}
       <main ref={deckRef} onScroll={onDeckScroll} className="deck relative z-10">
         <Hero onNavigate={navigate} onPreviewResume={() => setResumeOpen(true)} />
-        <About />
+        <About onNavigate={navigate} onPreviewResume={() => setResumeOpen(true)} />
         <Experience onNavigate={navigate} onPreviewResume={() => setResumeOpen(true)} />
         <TechStack />
         <Projects />

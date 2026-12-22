@@ -27,8 +27,11 @@ export const HERO_BLURB =
 
 export const ABOUT_QUOTE = `"The key is not to prioritize what's on your schedule, but to schedule your priorities."`
 
+export const ABOUT_LEAD =
+  'I work on both sides of software quality: building interfaces and testing them.'
+
 export const ABOUT_TEXT =
-  "I'm a BS Information Technology graduate from the University of Cebu – Banilad (2022–2026) who works on both sides of software quality: building interfaces and testing them. I've worked as a QA Engineer and Front-End Web Developer at VERPTO, served as QA Lead Intern at N-Compass TV, and built AI-powered web and mobile apps for competitions across the Philippines and Southeast Asia. I enjoy turning complex technical ideas into clear, practical delivery for clients and teams."
+  "I'm a BS Information Technology graduate from the University of Cebu – Banilad (2022–2026). I've worked as a QA Engineer and Front-End Web Developer at VERPTO, served as QA Lead Intern at N-Compass TV, and built AI-powered web and mobile apps for competitions across the Philippines and Southeast Asia. I enjoy turning complex technical ideas into clear, practical delivery for clients and teams."
 
 export const ABOUT_FACTS = [
   { icon: 'fa-map-marker-alt', label: 'Based in', value: 'Cebu City, Philippines' },

@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useInView } from 'framer-motion'
 import { SectionTitle } from './Chrome'
 import { useTypewriter, useCountUp } from '../hooks'
 import {
-  TYPING_TEXTS, HERO_BLURB, ABOUT_QUOTE, ABOUT_TEXT, COMPETENCIES,
+  TYPING_TEXTS, HERO_BLURB, ABOUT_QUOTE, ABOUT_LEAD, ABOUT_TEXT, COMPETENCIES,
   STATS, TIMELINE, TECH_GROUPS, PROJECTS, CONTACT, ABOUT_FACTS,
 } from '../data'
 
@@ -115,9 +115,8 @@ function StatItem({ stat }) {
   const inView = useInView(ref, { once: true, amount: 0.4 })
   const value = useCountUp(stat.target, { started: inView })
   return (
-    <div ref={ref} className="glass glow-border rounded-2xl p-5 text-center">
-      <i className={`fas ${stat.icon} text-xl text-accent`} />
-      <div className="mt-2 font-head text-3xl font-bold">
+    <div ref={ref} className="px-3 py-6 text-center">
+      <div className="font-head text-3xl font-extrabold md:text-4xl">
         {value}
         <span className="text-accent">{stat.suffix}</span>
       </div>
@@ -126,7 +125,7 @@ function StatItem({ stat }) {
   )
 }
 
-export function About() {
+export function About({ onNavigate, onPreviewResume }) {
   return (
     <section id="about" className="deck-section bg-deep/55">
       <div className="mx-auto w-full max-w-5xl px-5 pb-12 pt-20">
@@ -134,7 +133,25 @@ export function About() {
 
         <div className="grid gap-6 md:grid-cols-[1.25fr_1fr] md:gap-8">
           <motion.div {...fadeUp} className="space-y-5">
+            <p className="font-head text-xl font-bold leading-snug md:text-2xl">{ABOUT_LEAD}</p>
             <p className="text-sm leading-relaxed text-muted md:text-base">{ABOUT_TEXT}</p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => onNavigate('contact')}
+                className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_8px_28px_var(--glow)]"
+              >
+                Get in touch
+              </button>
+              <button
+                type="button"
+                onClick={onPreviewResume}
+                className="glass glow-border rounded-full px-6 py-2.5 text-sm font-semibold text-accent transition-all duration-300 hover:-translate-y-0.5"
+              >
+                <i className="fas fa-eye mr-2" />
+                Preview Resume
+              </button>
+            </div>
             <blockquote className="border-l-2 border-accent pl-4 text-sm italic leading-relaxed text-main/80 md:text-base">
               {ABOUT_QUOTE}
             </blockquote>
@@ -176,7 +193,7 @@ export function About() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div className="glass mt-10 grid grid-cols-2 divide-main/10 rounded-3xl md:grid-cols-4 md:divide-x">
           {STATS.map((s) => <StatItem key={s.label} stat={s} />)}
         </div>
       </div>
