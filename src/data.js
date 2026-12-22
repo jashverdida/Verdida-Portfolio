@@ -47,7 +47,7 @@ export const COMPETENCIES = [
 ]
 
 export const STATS = [
-  { icon: 'fa-folder-open', target: 11, suffix: '+', label: 'Projects Built' },
+  { icon: 'fa-folder-open', target: 12, suffix: '+', label: 'Projects Built' },
   { icon: 'fa-trophy', target: 15, suffix: '+', label: 'Awards & Recognition' },
   { icon: 'fa-code', target: 25, suffix: '+', label: 'Technologies' },
   { icon: 'fa-laptop-code', target: 8, suffix: '+', label: 'Hackathons' },
@@ -200,7 +200,7 @@ export const PROJECTS = [
     gradient: 'linear-gradient(135deg, #283593, #5c6bc0)',
     tech: ['React Native', 'Supabase', 'Edge AI', 'NLP'],
     desc: 'A fault-tolerant emergency coordination platform using Edge AI for localized hazard reporting. Dispatchers use a tactical dashboard for resource-based routing, fleet tracking, and automated NLP chat escalation.',
-    link: '#',
+    link: 'https://verpto-cura.vercel.app/',
   },
   {
     name: 'RUFUS', year: '2026', icon: 'fa-coins',
@@ -243,6 +243,13 @@ export const PROJECTS = [
     tech: ['C#', 'SQL', 'Gamification'],
     desc: 'A C#-based web platform centralizing video game reviews where users earn XP points, rate, and comment — with role-based access, customizable profiles, and admin moderation tools.',
     link: '#',
+  },
+  {
+    name: 'FourFaced', year: '2026', icon: 'fa-film',
+    gradient: 'linear-gradient(135deg, #311b92, #7c4dff)',
+    tech: ['Gemma', 'AI', 'Video Captioning'],
+    desc: 'A video captioning app that watches a short clip and writes four captions in four voices: formal, sarcastic, tech humor, and everyday humor. Each caption is backed by evidence of what the model actually saw on screen. Built by Team VERPTO for the AMD Developer Hackathon ACT II, Track 2.',
+    link: 'http://four-faced-demo.vercel.app/',
   },
   {
     name: 'Jeswelry', year: '2026', icon: 'fa-gem',
