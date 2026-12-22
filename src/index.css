@@ -256,18 +256,34 @@ h1, h2, h3, h4, h5, h6 {
 .loader-out .loader-foot, .loader-out .loader-line { opacity: 0; }
 @keyframes loader-reveal { from { transform: translateY(105%); } to { transform: none; } }
 
+.loader-center { text-align: center; }
+.loader-role { overflow: hidden; margin-top: 0.9rem; }
+.loader-role > span { display: block; overflow: hidden; }
+.loader-role-in {
+  display: inline-block; will-change: transform;
+  font-size: clamp(0.7rem, 1.6vw, 0.95rem); font-weight: 600;
+  letter-spacing: 0.32em; text-transform: uppercase; color: var(--text-muted);
+  animation: loader-reveal 0.8s 0.35s cubic-bezier(.2, .8, .2, 1) both;
+}
+.loader-out .loader-role-in { transform: translate3d(0, -110%, 0); transition: transform 0.4s cubic-bezier(.65, 0, .35, 1); animation: none; }
+
 .loader-foot {
   position: absolute; left: 0; right: 0; bottom: 0;
-  display: flex; justify-content: space-between;
-  padding: 0 clamp(1.25rem, 4vw, 3rem) 1.5rem;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  padding: 0 clamp(1.25rem, 4vw, 3rem) 1.75rem;
 }
+.loader-count {
+  font-size: clamp(3rem, 11vw, 7rem); font-weight: 800; line-height: 0.85; letter-spacing: -0.04em;
+  color: var(--text-main);
+}
+.loader-count small { font-size: 0.35em; margin-left: 0.1em; color: var(--accent); letter-spacing: 0; }
 .loader-meta { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
 .loader-line { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--bg-card); }
 .loader-line i { display: block; height: 100%; background: var(--accent); transform-origin: left; will-change: transform; }
 
 @media (prefers-reduced-motion: reduce) {
-  .loader-word-in { animation: none; }
-  .loader, .loader-out .loader-word-in { transition-duration: 0.01ms; transition-delay: 0s; }
+  .loader-word-in, .loader-role-in { animation: none; }
+  .loader, .loader-out .loader-word-in, .loader-out .loader-role-in { transition-duration: 0.01ms; transition-delay: 0s; }
 }
 
 @keyframes float-slow {

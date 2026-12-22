@@ -29,13 +29,18 @@ export function LoadingScreen() {
       role="status"
       aria-label="Loading portfolio"
     >
-      <div className="loader-word font-head">
-        <span><span className="loader-word-in">Jashmine<span className="text-accent">.Dev</span></span></span>
+      <div className="loader-center">
+        <div className="loader-word font-head">
+          <span><span className="loader-word-in">Jashmine<span className="text-accent">.Dev</span></span></span>
+        </div>
+        <div className="loader-role">
+          <span><span className="loader-role-in">QA Engineer &middot; Web Developer</span></span>
+        </div>
       </div>
 
       <div className="loader-foot">
-        <span className="loader-meta">Portfolio</span>
-        <span className="loader-meta font-mono tabular-nums">{String(pct).padStart(3, '0')}</span>
+        <span className="loader-meta">Portfolio &mdash; 2026</span>
+        <span className="loader-count font-head tabular-nums">{pct}<small>%</small></span>
       </div>
       <div className="loader-line"><i style={{ transform: `scaleX(${pct / 100})` }} /></div>
     </div>
