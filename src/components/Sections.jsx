@@ -439,29 +439,63 @@ function ProjectCard({ p }) {
   )
 }
 
+const AI_TECH = /\b(AI|GPT|NLP|CNN|Gemma)\b/i
+const PROJECT_FILTERS = [
+  { value: 'all', label: 'All', test: () => true },
+  { value: 'live', label: 'Live', test: (p) => p.link.startsWith('http') },
+  { value: 'ai', label: 'AI-powered', test: (p) => p.tech.some((t) => AI_TECH.test(t)) },
+  { value: 'mobile', label: 'Mobile', test: (p) => p.tech.some((t) => /React Native/i.test(t)) },
+]
+
 export function Projects() {
+  const [filter, setFilter] = useState('all')
   const [showAll, setShowAll] = useState(false)
-  const visible = showAll ? PROJECTS : PROJECTS.slice(0, PROJECTS_PREVIEW)
+  const active = PROJECT_FILTERS.find((f) => f.value === filter)
+  const list = PROJECTS.filter(active.test)
+  const visible = showAll ? list : list.slice(0, PROJECTS_PREVIEW)
+
   return (
     <section id="projects" className="deck-section">
       <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-20">
         <SectionTitle title="Featured Projects" subtitle="A selection of projects I've designed and built" />
+
+        <div role="tablist" aria-label="Filter projects" className="mb-6 flex flex-wrap items-center justify-center gap-2">
+          {PROJECT_FILTERS.map((f) => (
+            <button
+              key={f.value}
+              type="button"
+              role="tab"
+              aria-selected={filter === f.value}
+              onClick={() => { setFilter(f.value); setShowAll(false) }}
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-300 md:text-sm ${
+                filter === f.value
+                  ? 'bg-accent text-white shadow-[0_0_20px_var(--glow)]'
+                  : 'glass text-muted hover:text-main'
+              }`}
+            >
+              {f.label} <span className="ml-1 opacity-70">{PROJECTS.filter(f.test).length}</span>
+            </button>
+          ))}
+        </div>
+
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((p) => <ProjectCard key={p.name} p={p} />)}
         </div>
-        {PROJECTS.length > PROJECTS_PREVIEW && (
-          <div className="mt-8 text-center">
+
+        <div className="mt-8 flex flex-col items-center gap-3 text-center">
+          <p className="text-xs text-muted">Showing {visible.length} of {list.length}</p>
+          {list.length > PROJECTS_PREVIEW && (
             <button
               type="button"
               onClick={() => setShowAll((v) => !v)}
               aria-expanded={showAll}
               className="glass glow-border inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-accent transition-transform duration-300 hover:-translate-y-0.5"
             >
-              {showAll ? 'Show fewer' : `Show all ${PROJECTS.length} projects`}
+              {showAll ? 'Show fewer' : `Show all ${list.length} projects`}
               <i className={`fas fa-chevron-${showAll ? 'up' : 'down'} text-xs`} />
             </button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </section>
   )
