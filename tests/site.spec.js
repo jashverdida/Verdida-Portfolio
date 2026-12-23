@@ -92,7 +92,8 @@ test('reduced motion stops all animation', async ({ page }) => {
 
 test('only projects with something to show are listed', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('#projects article').locator('h3, h4').filter({ hasNotText: /^(Problem|What|Tools)/ })).toHaveText(['CURA', 'Project FIRA', 'Hermes QA Automation Bridge', 'FourFaced', 'Prospect Analyzer'])
+  const names = await page.locator('#projects article').evaluateAll((els) => els.map((el) => el.querySelector('h3, h4').textContent))
+  expect(names).toEqual(['CURA', 'Project FIRA', 'Hermes QA Automation Bridge', 'FourFaced', 'Prospect Analyzer'])
   await expect(page.getByText('Internship project, login required')).toBeVisible()
   await expect(page.locator('#projects article').first()).toContainText('My role: QA Engineer and Web Developer')
   await expect(page.getByText('Projects Built')).toHaveCount(0)

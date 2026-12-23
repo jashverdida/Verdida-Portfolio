@@ -66,7 +66,7 @@ export default function Awards({ hunt }) {
     <section id="awards" className="section">
       <div className="wrap relative">
         <SectionTitle title="Awards" subtitle={`4 top awards, 7 podium finishes, 4 international competitions, ${EVENTS.length} events and seminars.`} />
-        <Bug id="BUG-006" hunt={hunt} className="absolute right-1 top-0 w-14 md:w-16" />
+        <Bug id="BUG-006" hunt={hunt} className="absolute right-1 -top-3 w-14 md:top-0 md:w-16" />
 
         <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {TOP_WINS.map((a, i) => <TopWin key={a.title} a={a} big={i === 0} onOpen={() => open(a)} />)}

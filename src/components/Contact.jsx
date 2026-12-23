@@ -33,7 +33,7 @@ export default function Contact({ hunt, onToast, onPreviewResume }) {
       <div className="wrap">
         <div className="relative">
           <SectionTitle title="Contact" subtitle="Have a role or a project in mind? I'd like to hear about it." />
-          <Bug id="BUG-007" hunt={hunt} className="absolute right-1 top-0 w-14 md:w-16" />
+          <Bug id="BUG-007" hunt={hunt} className="absolute right-1 -top-3 w-14 md:top-0 md:w-16" />
         </div>
 
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
