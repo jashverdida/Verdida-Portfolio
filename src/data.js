@@ -108,77 +108,58 @@ export const SKILL_GROUPS = [
   },
 ]
 
-// `hidden: true` keeps a project's data but takes it off the page. These have no
-// screenshot, video, repo or case study yet. Add one, then delete the flag.
-// They also need `kinds` (live, ai, mobile) for the filters.
-const ALL_PROJECTS = [
-  {
-    name: 'AEROGA', year: '2026',
-    label: 'Project', hidden: true,
-    tech: ['Java 17', 'Spring Boot 3', 'MongoDB', 'JWT'],
-    desc: 'A full-stack API gateway with JWT authentication, sliding-window rate limiting per API key, full request logging with latency tracking, and 14 REST endpoints via OpenAPI/Swagger. Backend on Railway, React dashboard on Vercel.',
-    link: '#',
-  },
-  {
-    name: 'ACADUS', year: '2025',
-    label: 'Project', hidden: true,
-    tech: ['C#', 'Razor MVC', 'SQL'],
-    desc: 'A centralized academic performance tracking platform with role-based access for students, teachers, and administrators, featuring real-time grade viewing and automated report generation.',
-    link: '#',
-  },
-  {
-    name: 'RUFUS', year: '2026',
-    label: 'Project', hidden: true,
-    tech: ['React', 'GPT-4o-mini', 'AI'],
-    desc: 'A secure microfinance productivity tool allowing MSME borrowers to digitize financial ledgers. Loan officers use a centralized dashboard with zero-temperature AI data extraction and automated credit scoring.',
-    link: '#',
-  },
-  {
-    name: 'ELIXER', year: '2026',
-    label: 'Hackathon prototype', hidden: true,
-    tech: ['React', 'FastAPI', 'GPT-4o'],
-    desc: 'A bilingual personal health navigator allowing underserved Filipino users to safely triage medical symptoms in their native language, with context-aware conversational AI and strict emergency escalation triggers.',
-    link: '#',
-  },
+// The "More projects" list, in page order. `kinds` (live, ai, mobile) drives the filters.
+// Leave out `label` or `link` when there is none, and nothing is shown for it.
+export const PROJECTS = [
   {
     name: 'Prospect Analyzer', year: '2026',
-    label: 'Internship project, login required', role: 'QA Lead Intern', loginRequired: true, kinds: ['ai'],
+    label: 'Internship project, login required', role: 'QA Lead Intern', loginRequired: true, wide: true, kinds: ['ai'],
     tech: ['Angular', 'C#', 'AI', 'SaaS'],
     desc: 'A credit-based B2B platform that scores how a business shows up on Google, the web and social channels. I tested how it gathers data across those channels and checked the API connection between the Angular frontend and the C# backend.',
     link: 'https://prospect-analyzer.n-compass.online/login?returnUrl=%2F',
   },
   {
-    name: 'O.L.E.A.', year: '2026',
-    label: 'Hackathon prototype', hidden: true,
+    name: 'AEROGA', year: '2026', kinds: [],
+    tech: ['Java 17', 'Spring Boot 3', 'MongoDB', 'JWT'],
+    desc: 'An API gateway with secure login, rate limits for each API key, and request logs.',
+  },
+  {
+    name: 'Jeswelry', year: '2026', kinds: [],
+    tech: ['React', 'TypeScript', 'Tailwind CSS v4', 'Zustand', 'Supabase'],
+    desc: 'An online jewelry store with a shopping cart, QR checkout, and an admin portal.',
+  },
+  {
+    name: 'RUFUS', year: '2026', kinds: ['ai'],
+    tech: ['React', 'GPT-4o-mini', 'AI'],
+    desc: 'A tool that helps small business borrowers turn their financial records digital, with a dashboard for loan officers.',
+  },
+  {
+    name: 'O.L.E.A.', year: '2026', label: 'Hackathon prototype', kinds: [],
     tech: ['C#', 'Python', 'Automation'],
-    desc: 'Optimal Logistics Extraction Automation: a high-speed data pipeline built for a competitive logistics hackathon to automate conversion of unstructured shipping contracts into Excel and JSON formats.',
-    link: '#',
+    desc: 'A data pipeline that turns shipping contracts into Excel and JSON files.',
   },
   {
-    name: 'Hotel Asia Website', year: '2026',
-    label: 'Project', hidden: true,
-    tech: ['C#', 'ASP.NET', 'Responsive'],
-    desc: 'A modern, mobile-responsive hotel website built in C# showcasing rooms, facilities, dining, and location while streamlining guest inquiries and bookings.',
-    link: '#',
+    name: 'ELIXER', year: '2026', label: 'Hackathon prototype', kinds: ['ai'],
+    tech: ['React', 'FastAPI', 'GPT-4o'],
+    desc: 'A bilingual health navigator prototype for Filipino users, with emergency alerts.',
   },
   {
-    name: 'EXPoints', year: '2025',
-    label: 'Project', hidden: true,
+    name: 'ACADUS', year: '2025', kinds: [],
+    tech: ['C#', 'Razor MVC', 'SQL'],
+    desc: 'A grade tracking platform for students, teachers, and administrators.',
+  },
+  {
+    name: 'EXPoints', year: '2025', kinds: [],
     // Stack is Next.js and Supabase, but Jash has not confirmed it for publishing yet.
     tech: [],
-    desc: 'A web platform centralizing video game reviews where users earn XP points, rate, and comment, with role-based access, customizable profiles, and admin moderation tools.',
-    link: '#',
+    desc: 'A game review site where users earn XP for taking part.',
   },
   {
-    name: 'Jeswelry', year: '2026',
-    label: 'Project', hidden: true,
-    tech: ['React', 'TypeScript', 'Tailwind CSS v4', 'Zustand', 'Supabase'],
-    desc: 'A full-stack fine jewelry e-commerce storefront and boutique admin portal featuring catalog pagination, inventory CRUD, and GCash/InstaPay QR checkout flows. Modular state management and role-based access across guest, user, and admin tiers, with end-to-end validation of cart, checkout, and order lifecycle edge cases.',
-    link: '#',
+    name: 'Hotel Asia Website', year: '2026', kinds: [],
+    tech: ['C#', 'ASP.NET', 'Responsive'],
+    desc: 'A mobile-friendly hotel website for rooms, dining, and booking inquiries.',
   },
 ]
-
-export const PROJECTS = ALL_PROJECTS.filter((p) => !p.hidden)
 
 export const CONTACT = {
   email: 'JashmineVerdida08@gmail.com',
