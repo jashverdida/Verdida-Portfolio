@@ -65,8 +65,12 @@ test('project filters change the list, and login-only projects are not Live', as
   await expect(projects.getByText('Prospect Analyzer')).toHaveCount(0)
   await projects.getByRole('button', { name: /^Mobile/ }).click()
   await expect(projects.locator('article')).toHaveCount(2)
+  await projects.getByRole('button', { name: /^AI-powered/ }).click()
+  await expect(projects.locator('article')).toHaveCount(7)
+  await expect(projects.getByRole('heading', { name: /^(RUFUS|ELIXER)$/ })).toHaveCount(2)
   await projects.getByRole('button', { name: /^All/ }).click()
-  await expect(projects.locator('article')).toHaveCount(5)
+  await expect(projects.locator('article')).toHaveCount(13)
+  await expect(projects.getByRole('group', { name: 'Filter projects' }).getByRole('button')).toHaveText(['All 13', 'Live 3', 'AI-powered 7', 'Mobile 2'])
 })
 
 test('theme choice is saved', async ({ page }) => {
@@ -90,10 +94,11 @@ test('reduced motion stops all animation', async ({ page }) => {
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
 })
 
-test('only projects with something to show are listed', async ({ page }) => {
+test('all projects are listed in the approved order', async ({ page }) => {
   await page.goto('/')
   const names = await page.locator('#projects article').evaluateAll((els) => els.map((el) => el.querySelector('h3, h4').textContent))
-  expect(names).toEqual(['CURA', 'Project FIRA', 'Hermes QA Automation Bridge', 'FourFaced', 'Prospect Analyzer'])
+  expect(names).toEqual(['CURA', 'Project FIRA', 'Hermes QA Automation Bridge', 'FourFaced',
+    'Prospect Analyzer', 'AEROGA', 'Jeswelry', 'RUFUS', 'O.L.E.A.', 'ELIXER', 'ACADUS', 'EXPoints', 'Hotel Asia Website'])
   await expect(page.getByText('Internship project, login required')).toBeVisible()
   await expect(page.locator('#projects article').first()).toContainText('My role: QA Engineer and Web Developer')
   await expect(page.getByText('Projects Built')).toHaveCount(0)
@@ -236,6 +241,29 @@ test('featured project buttons sit in the text column, right below the text', as
     expect(Math.abs(link.x - text.x)).toBeLessThan(2)
     expect(button.top - text.bottom).toBeLessThan(40)
     expect(link.top - button.bottom).toBeLessThan(40)
+  }
+})
+
+test('projects without a link show only their text, and the bug stays clear of it', async ({ page, isMobile }) => {
+  await page.goto('/')
+  const card = (name) => page.locator('#projects article').filter({ has: page.getByRole('heading', { name, exact: true }) })
+  for (const name of ['AEROGA', 'Jeswelry', 'RUFUS', 'O.L.E.A.', 'ELIXER', 'ACADUS', 'EXPoints', 'Hotel Asia Website']) {
+    await expect(card(name).locator('a, button, svg')).toHaveCount(0)
+  }
+  await expect(card('AEROGA').locator('p')).toHaveText(['2026', /^An API gateway/, 'Java 17, Spring Boot 3, MongoDB, JWT'])
+  await expect(card('ELIXER').locator('p').first()).toHaveText('Hackathon prototype, 2026')
+  await expect(card('O.L.E.A.').locator('p').first()).toHaveText('Hackathon prototype, 2026')
+  await expect(card('EXPoints').locator('p')).toHaveText(['2025', 'A game review site where users earn XP for taking part.'])
+
+  const first = await card('Prospect Analyzer').boundingBox()
+  const second = await card('AEROGA').boundingBox()
+  expect(second.x > first.x).toBe(!isMobile) // two columns on desktop, one on mobile
+
+  const bug = await page.locator('#projects').getByRole('button', { name: /BUG-003/ }).boundingBox()
+  for (const el of [page.getByRole('heading', { name: 'More projects' }), card('Prospect Analyzer'), card('AEROGA')]) {
+    const range = await el.evaluate((node) => { const r = document.createRange(); r.selectNodeContents(node); const b = r.getBoundingClientRect(); return { x: b.x, y: b.y + scrollY, right: b.right, bottom: b.bottom + scrollY } })
+    const top = bug.y + (await page.evaluate(() => scrollY))
+    expect(bug.x < range.right && range.x < bug.x + bug.width && top < range.bottom && range.y < top + bug.height).toBe(false)
   }
 })
 

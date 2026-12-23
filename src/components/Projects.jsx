@@ -104,24 +104,20 @@ export default function Projects({ hunt }) {
         {more.length > 0 && (
           <div className="relative border-t-[3px] border-line pt-10">
             <h3 className="font-head text-2xl">More projects</h3>
-            <ul className="mt-5 space-y-6">
+            <ul className="mt-5 grid gap-x-12 gap-y-8 lg:grid-cols-2">
               {more.map((p) => (
                 <li key={p.name}>
-                  <article className="grid gap-x-10 gap-y-2 md:grid-cols-[17rem_1fr]">
-                    <div>
-                      <h4 className="font-head text-xl">{p.name}</h4>
-                      <p className="font-bold text-accent3">{p.label}</p>
-                    </div>
-                    <div className="max-w-2xl">
-                      {p.role && <p><span className="font-bold">My role:</span> {p.role}</p>}
-                      <p className="mt-1 leading-relaxed">{p.desc}</p>
-                      <p className="mt-1 text-muted">{p.tech.join(', ')}</p>
-                      {p.link !== '#' && (
-                        <a href={p.link} target="_blank" rel="noreferrer" className="text-link mt-1">
-                          {p.loginRequired ? 'Open the login page' : 'Open the live site'} <Icon name="arrow" />
-                        </a>
-                      )}
-                    </div>
+                  <article>
+                    <h4 className="font-head text-xl">{p.name}</h4>
+                    <p className="font-bold text-accent3">{p.loginRequired ? p.label : [p.label, p.year].filter(Boolean).join(', ')}</p>
+                    {p.role && <p className="mt-1"><span className="font-bold">My role:</span> {p.role}</p>}
+                    <p className="mt-1 leading-relaxed">{p.desc}</p>
+                    {p.tech.length > 0 && <p className="mt-1 text-muted">{p.tech.join(', ')}</p>}
+                    {p.link && (
+                      <a href={p.link} target="_blank" rel="noreferrer" className="text-link mt-1">
+                        {p.loginRequired ? 'Open the login page' : 'Open the live site'} <Icon name="arrow" />
+                      </a>
+                    )}
                   </article>
                 </li>
               ))}
