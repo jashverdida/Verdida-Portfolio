@@ -106,8 +106,8 @@ export default function Projects({ hunt }) {
             <h3 className="font-head text-2xl">More projects</h3>
             <ul className="mt-5 grid gap-x-12 gap-y-8 lg:grid-cols-2">
               {more.map((p) => (
-                <li key={p.name}>
-                  <article>
+                <li key={p.name} className={p.wide ? 'lg:col-span-2' : undefined}>
+                  <article className={p.wide ? 'lg:max-w-3xl' : undefined}>
                     <h4 className="font-head text-xl">{p.name}</h4>
                     <p className="font-bold text-accent3">{p.loginRequired ? p.label : [p.label, p.year].filter(Boolean).join(', ')}</p>
                     {p.role && <p className="mt-1"><span className="font-bold">My role:</span> {p.role}</p>}

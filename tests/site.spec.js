@@ -255,9 +255,15 @@ test('projects without a link show only their text, and the bug stays clear of i
   await expect(card('O.L.E.A.').locator('p').first()).toHaveText('Hackathon prototype, 2026')
   await expect(card('EXPoints').locator('p')).toHaveText(['2025', 'A game review site where users earn XP for taking part.'])
 
-  const first = await card('Prospect Analyzer').boundingBox()
-  const second = await card('AEROGA').boundingBox()
-  expect(second.x > first.x).toBe(!isMobile) // two columns on desktop, one on mobile
+  // Desktop: Prospect Analyzer has the top row to itself, then two even columns of four. Mobile: one column.
+  const items = await page.locator('#projects li:has(> article)').evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, bottom: r.bottom } }))
+  const [first, ...rest] = items
+  expect(rest).toHaveLength(8)
+  for (const item of rest) expect(item.y).toBeGreaterThanOrEqual(first.bottom)
+  const columns = [...new Set(rest.map((item) => item.x))]
+  expect(columns.map((x) => rest.filter((item) => item.x === x).length)).toEqual(isMobile ? [8] : [4, 4])
+  expect(new Set(rest.map((item) => Math.round(item.width))).size).toBe(1)
+  if (!isMobile) expect(first.width).toBeGreaterThan(rest[0].width * 2)
 
   const bug = await page.locator('#projects').getByRole('button', { name: /BUG-003/ }).boundingBox()
   for (const el of [page.getByRole('heading', { name: 'More projects' }), card('Prospect Analyzer'), card('AEROGA')]) {

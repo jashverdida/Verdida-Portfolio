@@ -113,7 +113,7 @@ export const SKILL_GROUPS = [
 export const PROJECTS = [
   {
     name: 'Prospect Analyzer', year: '2026',
-    label: 'Internship project, login required', role: 'QA Lead Intern', loginRequired: true, kinds: ['ai'],
+    label: 'Internship project, login required', role: 'QA Lead Intern', loginRequired: true, wide: true, kinds: ['ai'],
     tech: ['Angular', 'C#', 'AI', 'SaaS'],
     desc: 'A credit-based B2B platform that scores how a business shows up on Google, the web and social channels. I tested how it gathers data across those channels and checked the API connection between the Angular frontend and the C# backend.',
     link: 'https://prospect-analyzer.n-compass.online/login?returnUrl=%2F',
