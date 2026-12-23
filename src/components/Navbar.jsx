@@ -28,6 +28,8 @@ export default function Navbar({ active, dark, onToggleTheme, onPreviewResume })
         </a>
 
         <div className="flex items-center">
+          {/* Always visible, at every width: one click to the things recruiters need. */}
+          <a href="#projects" aria-current={active === 'projects' ? 'true' : undefined} className={`${quick} ${active === 'projects' ? 'underline decoration-[3px]' : ''}`}>Projects</a>
           <ul className="hidden items-center lg:flex">
             {SECTIONS.filter((l) => !['hero', 'projects', 'contact'].includes(l.id)).map((l) => (
               <li key={l.id}>
@@ -37,8 +39,6 @@ export default function Navbar({ active, dark, onToggleTheme, onPreviewResume })
               </li>
             ))}
           </ul>
-          {/* Always visible, at every width: one click to the things recruiters need. */}
-          <a href="#projects" aria-current={active === 'projects' ? 'true' : undefined} className={`${quick} ${active === 'projects' ? 'underline decoration-[3px]' : ''}`}>Projects</a>
           <button type="button" onClick={onPreviewResume} className={quick}>Resume</button>
           <a href="#contact" aria-current={active === 'contact' ? 'true' : undefined} className={`${quick} ${active === 'contact' ? 'underline decoration-[3px]' : ''}`}>Contact</a>
 

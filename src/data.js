@@ -47,98 +47,63 @@ export const STATS = [
 
 export const TIMELINE = [
   {
-    icon: 'fa-laptop-code', type: 'work', typeLabel: 'Work Experience',
-    title: 'QA Engineer & Web Developer', org: 'VERPTO', orgIcon: 'fa-building',
-    period: 'Feb 2026 - Nov 2026',
+    title: 'QA Engineer & Web Developer', org: 'VERPTO', period: 'Feb 2026 - Nov 2026',
     points: [
-      'Designed and executed comprehensive test plans and test cases for functional, regression, and system testing, ensuring rigorous quality validation across web applications.',
-      'Leveraged front-end engineering expertise (utilizing frameworks like React and TypeScript) to rapidly identify, document, and report UI/UX defects directly at the code level, reducing debugging time.',
-      'Conducted thorough quality validation and prepared detailed test reports, maintaining clear documentation to support release-readiness decisions.',
-      'Bridged the gap between development and quality assurance by building and testing responsive user interfaces, ensuring cross-browser stability and seamless application performance before production deployment.',
+      'Planned and ran functional, regression and system tests for web applications.',
+      'Used my React and TypeScript knowledge to find and report interface bugs at the code level, which cut debugging time.',
+      'Wrote test reports that helped the team decide when a release was ready.',
+      'Built and tested responsive interfaces, and checked them across browsers before release.',
     ],
-    cta: { label: 'View my projects', target: 'projects' },
   },
   {
-    icon: 'fa-briefcase', type: 'work', typeLabel: 'Internship',
-    title: 'Quality Assurance Lead Intern', org: 'N-Compass TV', orgIcon: 'fa-building',
-    period: 'Jan 2026 - Jun 2026',
+    title: 'Quality Assurance Lead Intern', org: 'N-Compass TV', period: 'Jan 2026 - Jun 2026',
     points: [
-      'Designed and executed 50+ automated UI and end-to-end test scripts using Playwright and TypeScript, ensuring cross-browser stability before production release.',
-      'Accelerated test creation, refactoring, and debugging workflows by utilizing AI coding assistants (Cursor/Copilot), ensuring high code quality and reliability.',
-      'Integrated automated test reporting into deployment workflows utilizing Hermes and Kiwi TCMS to centralize metrics and support release-readiness decisions.',
-      'Standardized the defect tracking and ticket triaging workflow by establishing bug reporting templates and managing issue lifecycles in Jira and Plane, reducing ticket triaging time by 15%.',
+      'Wrote and ran more than 50 automated interface and end-to-end tests with Playwright and TypeScript.',
+      'Built Hermes, which connects Plane, Discord and Kiwi TCMS so test cases are drafted by AI and approved by a person.',
+      'Set up bug report templates and managed issues in Jira and Plane, which cut ticket triage time by 15%.',
+      'Used AI coding assistants (Cursor and Copilot) to write, clean up and debug tests faster.',
     ],
-    cta: { label: 'See the internship highlight', target: 'achievements' },
+    photo: '/images/web/internship-sm.webp', photoAlt: 'Jash in a group photo from the N-Compass TV internship',
   },
   {
-    icon: 'fa-graduation-cap', type: 'edu', typeLabel: 'Education',
-    title: 'BS Information Technology', org: 'University of Cebu - Banilad', orgIcon: 'fa-university',
-    period: 'Aug 2022 - 2026',
-    points: ['Relevant Coursework: Systems Analysis, Database Management, IT Project Management'],
-    cta: { label: 'Preview my resume', target: 'resume' },
+    title: 'BS Information Technology', org: 'University of Cebu - Banilad', period: 'Aug 2022 - Jun 2026',
+    points: [
+      "Consistent Dean's Lister.",
+      'Coursework in systems analysis, database management and IT project management.',
+    ],
   },
   {
-    icon: 'fa-users', type: 'org', typeLabel: 'Leadership',
-    title: 'Auditor & Volunteer Associate', org: 'PSITS - Banilad Chapter', orgIcon: 'fa-sitemap',
-    period: '2023 - 2025',
+    title: 'Auditor, then Volunteer Associate', org: 'PSITS - Banilad Chapter', period: '2023 - 2025',
     points: [
-      'Auditor: Financial oversight and record management (2023)',
-      'Volunteer Associate: Active community involvement (2024-2025)',
+      'Auditor in 2023, looking after finances and records.',
+      'Volunteer Associate from 2024 to 2025, helping with community activities.',
     ],
-    cta: { label: 'See my awards', target: 'awards' },
   },
 ]
 
-export const TECH_GROUPS = [
+export const SKILL_GROUPS = [
   {
-    title: 'Languages', icon: 'fa-code', tone: 'lang',
-    items: [
-      { icon: 'fas fa-hashtag', name: 'C#' },
-      { icon: 'fab fa-js', name: 'TypeScript' },
-      { icon: 'fab fa-js-square', name: 'JavaScript' },
-      { icon: 'fab fa-python', name: 'Python' },
-      { icon: 'fab fa-java', name: 'Java' },
-      { icon: 'fab fa-html5', name: 'HTML' },
-      { icon: 'fab fa-css3-alt', name: 'CSS' },
+    title: 'QA',
+    rows: [
+      ['Testing', ['Playwright', 'Postman', 'Selenium', 'Jest']],
+      ['Tracking', ['Jira', 'Plane', 'Kiwi TCMS']],
+      ['How I test', ['Functional', 'regression', 'system', 'cross-browser', 'data-driven', 'API validation']],
     ],
   },
   {
-    title: 'Frameworks & Libraries', icon: 'fa-layer-group', tone: 'framework',
-    items: [
-      { icon: 'fab fa-react', name: 'React' },
-      { icon: 'fab fa-react', name: 'React Native' },
-      { icon: 'fab fa-angular', name: 'Angular' },
-      { icon: 'fab fa-node-js', name: 'Node.js' },
-      { icon: 'fas fa-leaf', name: 'Spring Boot' },
-      { icon: 'fas fa-bolt', name: 'FastAPI' },
-      { icon: 'fas fa-layer-group', name: 'Razor MVC' },
-      { icon: 'fas fa-wind', name: 'Tailwind CSS' },
-      { icon: 'fab fa-bootstrap', name: 'Bootstrap' },
+    title: 'Development',
+    rows: [
+      ['Languages', ['TypeScript', 'JavaScript', 'C#', 'Python', 'Java', 'HTML', 'CSS']],
+      ['Frameworks', ['React', 'React Native', 'Expo', 'Angular', 'Node.js', 'Spring Boot', 'FastAPI', 'Flutter', 'Razor MVC', 'Tailwind CSS', 'Bootstrap']],
+      ['Data', ['MySQL', 'T-SQL', 'MongoDB', 'Firebase', 'Supabase', 'Strapi']],
+      ['Tools', ['Git', 'Vite', 'Docker', 'Figma', 'Canva']],
     ],
   },
   {
-    title: 'Databases & CMS', icon: 'fa-database', tone: 'db',
-    items: [
-      { icon: 'fas fa-database', name: 'MySQL' },
-      { icon: 'fas fa-leaf', name: 'MongoDB' },
-      { icon: 'fas fa-fire', name: 'Firebase' },
-      { icon: 'fas fa-server', name: 'Supabase' },
-      { icon: 'fas fa-th-large', name: 'Strapi' },
-    ],
-  },
-  {
-    title: 'Tools & QA', icon: 'fa-tools', tone: 'tool',
-    items: [
-      { icon: 'fas fa-vial', name: 'Playwright' },
-      { icon: 'fas fa-paper-plane', name: 'Postman' },
-      { icon: 'fab fa-jira', name: 'JIRA' },
-      { icon: 'fas fa-tasks', name: 'Plane' },
-      { icon: 'fab fa-git-alt', name: 'Git' },
-      { icon: 'fas fa-bolt', name: 'Vite' },
-      { icon: 'fas fa-project-diagram', name: 'n8n' },
-      { icon: 'fas fa-spider', name: 'Apify' },
-      { icon: 'fab fa-figma', name: 'Figma' },
-      { icon: 'fas fa-palette', name: 'Canva' },
+    title: 'AI and Automation',
+    rows: [
+      ['Automation', ['n8n', 'Apify', 'Hermes', 'CI/CD integration']],
+      ['AI tools', ['Ollama', 'OpenRouter', 'Cursor', 'Copilot']],
     ],
   },
 ]

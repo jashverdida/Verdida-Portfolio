@@ -3,7 +3,9 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import { Toast } from './components/Chrome'
 import Projects from './components/Projects'
-import { About, Experience, TechStack } from './components/Sections'
+import Experience from './components/Experience'
+import Skills from './components/Skills'
+import { About } from './components/Sections'
 import { Achievements, AwardsWall } from './components/Achievements'
 import Contact from './components/Contact'
 import ResumeModal from './components/ResumeModal'
@@ -36,8 +38,8 @@ export default function App() {
       <main id="main">
         <Hero hunt={hunt} onPreviewResume={openResume} />
         <Projects hunt={hunt} />
-        <Experience onNavigate={navigate} onPreviewResume={openResume} />
-        <TechStack />
+        <Experience hunt={hunt} />
+        <Skills hunt={hunt} />
         <Achievements />
         <AwardsWall />
         <About onNavigate={navigate} onPreviewResume={openResume} />
