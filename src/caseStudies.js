@@ -1,5 +1,5 @@
 // Case study facts come only from Jash, the resume and the original site.
-// `shot` stays null until Jash has approved the screenshot in screenshots-review/.
+// Screenshots were approved by Jash. Do not quote the statistics shown on the live CURA and FIRA sites.
 export const CASE_STUDIES = [
   {
     id: 'cura',
@@ -20,8 +20,9 @@ export const CASE_STUDIES = [
       ['Tools', 'React Native, Supabase, Edge AI, NLP'],
     ],
     link: 'https://verpto-cura.vercel.app/',
-    shot: null,
-    shotAlt: 'CURA home page with the headline Rapid Response Reimagined',
+    shot: '/images/web/cura.webp',
+    shotHeight: 718,
+    shotAlt: 'CURA home page on a dark background. The headline reads Rapid Response Reimagined, next to a sketch of a dispatcher dashboard with a map pin and status panels.',
   },
   {
     id: 'fira',
@@ -41,8 +42,9 @@ export const CASE_STUDIES = [
       ['Tools', 'React, React Native, CNN, Google Maps'],
     ],
     link: 'https://projectfira.vercel.app/',
-    shot: null,
-    shotAlt: 'Project FIRA home page with the headline Rapid Incident Response for Safer Communities',
+    shot: '/images/web/fira.webp',
+    shotHeight: 718,
+    shotAlt: 'Project FIRA home page. The headline reads Rapid Incident Response for Safer Communities, over a red-tinted photo of firefighters joining hands.',
   },
   {
     id: 'hermes',
@@ -52,6 +54,7 @@ export const CASE_STUDIES = [
     role: 'Creator and QA Lead Intern',
     kinds: ['ai'],
     summary: 'A QA tool that drafts test cases with AI and waits for human approval before saving anything.',
+    highlight: 'Cut test case creation from about 20 minutes to 1 to 2 minutes.',
     parts: [
       ['Problem', 'I was testing the Prospect Analyzer web app by hand, and writing each test case took about 20 minutes on average.'],
       ['My role', 'Nobody assigned this to me. I suggested automating the work, then built Hermes myself.'],
@@ -85,7 +88,8 @@ export const CASE_STUDIES = [
       ['Tools', 'Gemma, AI, Video captioning'],
     ],
     link: 'https://four-faced-demo.vercel.app/',
-    shot: null,
-    shotAlt: 'FourFaced upload page with four caption styles to choose from',
+    shot: '/images/web/fourfaced.webp',
+    shotHeight: 660,
+    shotAlt: 'FourFaced upload page. A box asks for a video clip, with four caption styles to choose from: formal, sarcastic, tech humor and everyday humor.',
   },
 ]

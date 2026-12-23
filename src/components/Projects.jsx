@@ -28,12 +28,13 @@ function CaseStudy({ p, flip, hunt }) {
     <article className="border-t-[3px] border-line py-10 first:border-t-0 first:pt-0">
       <div className={p.shot ? 'grid items-start gap-8 lg:grid-cols-2' : ''}>
         {p.shot && (
-          <img src={p.shot} alt={p.shotAlt} width="1280" height="718" loading="lazy" className={`frame h-auto w-full ${flip ? 'lg:order-2' : ''}`} />
+          <img src={p.shot} alt={p.shotAlt} width="1280" height={p.shotHeight} loading="lazy" className={`frame h-auto w-full ${flip ? 'lg:order-2' : ''}`} />
         )}
         <div className={p.shot ? '' : 'max-w-3xl'}>
           <p className="font-bold text-accent3">{p.year ? `${p.label}, ${p.year}` : p.label}</p>
           <h3 className="mt-1 font-head text-3xl leading-tight md:text-4xl">{p.name}</h3>
           <p className="mt-3 text-lg leading-relaxed">{p.summary}</p>
+          {p.highlight && <p className="mt-2 text-lg font-bold leading-relaxed">{p.highlight}</p>}
           <dl className="mt-4 space-y-2">
             <div><dt className="inline font-bold">My role: </dt><dd className="inline">{p.role}</dd></div>
             {p.result && <div><dt className="inline font-bold">Result: </dt><dd className="inline">{p.result}</dd></div>}

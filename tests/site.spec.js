@@ -190,5 +190,14 @@ test('images load and the contact form asks for every field', async ({ page }) =
   await expect(page.locator('#contact form :invalid')).toHaveCount(4)
 })
 
+test('project screenshots have alt text, and unverified site statistics are not used', async ({ page }) => {
+  await page.goto('/')
+  const shots = page.locator('#projects article img')
+  await expect(shots).toHaveCount(3)
+  for (const img of await shots.all()) expect((await img.getAttribute('alt')).length).toBeGreaterThan(40)
+  await expect(page.getByText('Cut test case creation from about 20 minutes to 1 to 2 minutes.')).toBeVisible()
+  expect(await page.locator('body').textContent()).not.toMatch(/1,200\+|350\+|99\.9%/)
+})
+
 // TODO (Jash): catching a bug opens its ticket
 // TODO (Jash): bug hunt progress is still there after a reload
