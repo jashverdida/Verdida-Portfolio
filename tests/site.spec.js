@@ -215,5 +215,14 @@ test('project screenshots have alt text, and unverified site statistics are not 
   expect(await page.locator('body').textContent()).not.toMatch(/1,200\+|350\+|99\.9%/)
 })
 
+test('the tab icon is the avatar, and its files load', async ({ page, request }) => {
+  await page.goto('/')
+  for (const [rel, type] of [['icon', 'image/svg+xml'], ['apple-touch-icon', 'image/png']]) {
+    const res = await request.get(await page.locator(`link[rel="${rel}"]`).getAttribute('href'))
+    expect(res.headers()['content-type']).toContain(type)
+    if (rel === 'icon') expect(await res.text()).toContain('id="glasses"')
+  }
+})
+
 // TODO (Jash): catching a bug opens its ticket
 // TODO (Jash): bug hunt progress is still there after a reload
