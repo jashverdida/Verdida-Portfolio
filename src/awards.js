@@ -33,7 +33,7 @@ export const HACKATHONS = [
 ]
 
 export const OTHER_COMPETITIONS = [
-  'AI Ready ASEAN Youth Challenge, Singapore',
+  'AI Ready ASEAN, Singapore',
   'SEA-CICSIC Innovation Competition, Malaysia',
   'Climate LaunchPad, global green business competition',
 ]

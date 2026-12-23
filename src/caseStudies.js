@@ -14,7 +14,7 @@ export const CASE_STUDIES = [
       ['Problem', 'Hazard reports still need to get through when people are offline, and dispatchers need to know which resources they can send.'],
       ['What was built', 'A mobile app that uses Edge AI to report hazards offline, and a web dashboard where dispatchers route resources, track the fleet and handle chats that need urgent attention.'],
       ['What I did', [
-        'Worked on the React Native mobile app and the web dispatcher dashboard.',
+        'Built and tested the web and mobile interfaces as part of a three-person team.',
         'Built and tested the chat escalation, which uses language processing to flag urgent messages.',
       ]],
       ['Tools', 'React Native, Supabase, Edge AI, NLP'],
