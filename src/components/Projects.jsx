@@ -31,12 +31,12 @@ function CaseStudy({ p, flip, hunt }) {
           <img src={p.shot} alt={p.shotAlt} width="1280" height="718" loading="lazy" className={`frame h-auto w-full ${flip ? 'lg:order-2' : ''}`} />
         )}
         <div className={p.shot ? '' : 'max-w-3xl'}>
-          <p className="font-bold text-accent3">{p.label}, {p.year}</p>
+          <p className="font-bold text-accent3">{p.year ? `${p.label}, ${p.year}` : p.label}</p>
           <h3 className="mt-1 font-head text-3xl leading-tight md:text-4xl">{p.name}</h3>
           <p className="mt-3 text-lg leading-relaxed">{p.summary}</p>
           <dl className="mt-4 space-y-2">
             <div><dt className="inline font-bold">My role: </dt><dd className="inline">{p.role}</dd></div>
-            <div><dt className="inline font-bold">Result: </dt><dd className="inline">{p.result}</dd></div>
+            {p.result && <div><dt className="inline font-bold">Result: </dt><dd className="inline">{p.result}</dd></div>}
           </dl>
         </div>
       </div>
@@ -44,7 +44,7 @@ function CaseStudy({ p, flip, hunt }) {
       {p.diagram && (
         <div className="relative mt-8">
           <HermesDiagram />
-          <Bug id="BUG-002" hunt={hunt} className="absolute -top-12 right-1 w-14 md:right-6 md:w-16" />
+          <Bug id="BUG-002" hunt={hunt} className="absolute -top-9 right-1 w-14 md:-top-12 md:w-16" />
         </div>
       )}
 
@@ -55,13 +55,13 @@ function CaseStudy({ p, flip, hunt }) {
           <span className="sr-only">: {p.name}</span>
         </summary>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {p.problemAndBuilt
-            ? <Part title="Problem and what was built">{p.problemAndBuilt}</Part>
-            : <><Part title="Problem">{p.problem}</Part><Part title="What was built">{p.built}</Part></>}
-          <Part title="What I did">
-            <ul className="list-disc space-y-1 pl-5">{p.did.map((d) => <li key={d}>{d}</li>)}</ul>
-          </Part>
-          <Part title="Tools">{p.tools.join(', ')}</Part>
+          {p.parts.map(([title, body]) => (
+            <Part key={title} title={title}>
+              {Array.isArray(body)
+                ? <ul className="list-disc space-y-1 pl-5">{body.map((d) => <li key={d}>{d}</li>)}</ul>
+                : body}
+            </Part>
+          ))}
         </div>
       </details>
       {p.link && (

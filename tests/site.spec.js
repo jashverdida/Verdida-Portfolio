@@ -148,9 +148,9 @@ test('a case study opens, and only projects with a link show one', async ({ page
   await page.goto('/')
   const hermes = page.locator('#projects article', { hasText: 'Hermes QA Automation Bridge' })
   await expect(hermes.getByRole('link')).toHaveCount(0)
-  await expect(hermes.getByText('What was built')).toBeHidden()
+  await expect(hermes.getByText('Key decisions')).toBeHidden()
   await hermes.getByText('View case study').click()
-  await expect(hermes.getByText('What was built')).toBeVisible()
+  await expect(hermes.getByText('Key decisions')).toBeVisible()
 })
 
 // TODO (Jash): catching a bug opens its ticket
