@@ -1,14 +1,6 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { SectionTitle } from './Chrome'
 import { CONTACT, NAV_LINKS } from '../data'
-
-const fadeUp = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.4 },
-}
 
 const MAX_MESSAGE = 1000
 
@@ -20,7 +12,7 @@ export default function Contact({ onToast, onNavigate, onPreviewResume }) {
       await navigator.clipboard.writeText(text)
       onToast(`${label} copied to clipboard`)
     } catch {
-      onToast(`Couldn't copy — please select the ${label.toLowerCase()} manually`)
+      onToast(`Couldn't copy. Please select the ${label.toLowerCase()} manually`)
     }
   }
 
@@ -38,12 +30,11 @@ export default function Contact({ onToast, onNavigate, onPreviewResume }) {
 
   const rows = [
     { icon: 'fa-envelope', label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}`, copy: CONTACT.email },
-    { icon: 'fa-phone', label: 'Phone', value: CONTACT.phone, href: `tel:${CONTACT.phoneHref}`, copy: CONTACT.phone },
     { icon: 'fa-map-marker-alt', label: 'Location', value: CONTACT.location, href: mapsHref, external: true },
   ]
 
   const fieldClass =
-    'glass w-full rounded-xl px-4 py-3 text-sm text-main placeholder:text-muted/60 outline-none transition-all duration-300 focus:border-accent/60 focus:shadow-[0_0_20px_var(--glow)]'
+    'glass w-full rounded-xl px-4 py-3 text-sm text-main placeholder:text-muted/60 outline-none transition-all duration-300 focus:border-accent/60 '
   const labelClass = 'mb-1.5 block text-xs font-semibold text-muted'
 
   return (
@@ -56,7 +47,7 @@ export default function Contact({ onToast, onNavigate, onPreviewResume }) {
 
         <div className="grid gap-6 md:grid-cols-[1fr_1.15fr]">
           {/* ---- Left: ways to reach me ---- */}
-          <motion.div {...fadeUp} className="space-y-3">
+          <div className="min-w-0 space-y-3">
             {rows.map((r) => (
               <div key={r.label} className="glass glow-border flex items-center gap-4 rounded-2xl p-4">
                 <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-accent/12 text-accent">
@@ -68,7 +59,7 @@ export default function Contact({ onToast, onNavigate, onPreviewResume }) {
                     href={r.href}
                     target={r.external ? '_blank' : undefined}
                     rel={r.external ? 'noreferrer' : undefined}
-                    className="break-words text-sm font-medium transition-colors hover:text-accent"
+                    className="[overflow-wrap:anywhere] text-sm font-medium transition-colors hover:text-accent"
                   >
                     {r.value}
                   </a>
@@ -109,14 +100,12 @@ export default function Contact({ onToast, onNavigate, onPreviewResume }) {
             >
               <i className="fas fa-file-alt" /> Preview my resume
             </button>
-          </motion.div>
+          </div>
 
           {/* ---- Right: message form ---- */}
-          <motion.form
-            {...fadeUp}
-            transition={{ ...fadeUp.transition, delay: 0.08 }}
+          <form
             onSubmit={submit}
-            className="glass glow-border space-y-4 rounded-3xl p-5 md:p-6"
+            className="glass glow-border min-w-0 space-y-4 rounded-3xl p-5 md:p-6"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -152,14 +141,14 @@ export default function Contact({ onToast, onNavigate, onPreviewResume }) {
             </div>
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_8px_32px_var(--glow)]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 text-sm font-semibold text-on-accent transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover "
             >
               Send Message <i className="fas fa-paper-plane text-xs" />
             </button>
             <p className="text-center text-[11px] text-muted/80">
               This opens your email app with the message ready to send.
             </p>
-          </motion.form>
+          </form>
         </div>
 
         <footer className="mt-14 border-t border-main/10 pt-10">
@@ -209,7 +198,6 @@ export default function Contact({ onToast, onNavigate, onPreviewResume }) {
               <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Get in touch</h3>
               <ul className="space-y-2 text-sm">
                 <li><a href={`mailto:${CONTACT.email}`} className="break-all transition-colors hover:text-accent">{CONTACT.email}</a></li>
-                <li><a href={`tel:${CONTACT.phoneHref}`} className="transition-colors hover:text-accent">{CONTACT.phone}</a></li>
                 <li>
                   <button type="button" onClick={onPreviewResume} className="transition-colors hover:text-accent">
                     Preview resume

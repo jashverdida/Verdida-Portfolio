@@ -1,118 +1,15 @@
 import { useRef, useState } from 'react'
-import { AnimatePresence, motion, useInView } from 'framer-motion'
 import { SectionTitle } from './Chrome'
-import { useTypewriter, useCountUp } from '../hooks'
+import { useCountUp, useInView } from '../hooks'
 import {
-  TYPING_TEXTS, HERO_BLURB, ABOUT_QUOTE, ABOUT_LEAD, ABOUT_TEXT, COMPETENCIES,
-  STATS, TIMELINE, TECH_GROUPS, PROJECTS, CONTACT, ABOUT_FACTS,
+  ABOUT_QUOTE, ABOUT_LEAD, ABOUT_TEXT, COMPETENCIES,
+  STATS, TIMELINE, TECH_GROUPS, PROJECTS, ABOUT_FACTS,
 } from '../data'
-
-const fadeUp = {
-  initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.3 },
-  transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] },
-}
-
-/* ================= HERO ================= */
-export function Hero({ onNavigate, onPreviewResume }) {
-  const typed = useTypewriter(TYPING_TEXTS)
-  return (
-    <section id="hero" className="deck-section overflow-hidden">
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col-reverse items-center gap-10 px-5 pt-16 md:flex-row md:justify-between md:gap-6">
-        <motion.div
-          initial={{ opacity: 0, x: -32 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="max-w-xl text-center md:text-left"
-        >
-          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-accent">Hello, I'm</p>
-          <h1 className="mt-2 font-head text-5xl font-extrabold leading-[1.05] tracking-tight md:text-7xl">
-            Jashmine
-            <br />
-            Verdida
-          </h1>
-          <h2 className="mt-4 h-8 font-head text-xl font-semibold text-accent md:text-2xl">
-            {typed}
-            <span className="typing-cursor">|</span>
-          </h2>
-          <div className="glass mt-4 inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-sm font-medium">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="status-pulse absolute inline-flex h-full w-full rounded-full bg-accent3" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent3" />
-            </span>
-            Open to Opportunities
-          </div>
-          <p className="mt-5 text-sm leading-relaxed text-muted md:text-base">{HERO_BLURB}</p>
-          <div className="mt-7 flex flex-wrap justify-center gap-4 md:justify-start">
-            <button
-              type="button"
-              onClick={() => onNavigate('projects')}
-              className="rounded-full bg-accent px-7 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_8px_32px_var(--glow)]"
-            >
-              View My Work
-            </button>
-            <button
-              type="button"
-              onClick={onPreviewResume}
-              className="glass glow-border rounded-full px-7 py-3 text-sm font-semibold text-accent transition-all duration-300 hover:-translate-y-0.5"
-            >
-              <i className="fas fa-eye mr-2" />
-              Preview Resume
-            </button>
-          </div>
-          <div className="mt-6 flex items-center justify-center gap-3 md:justify-start">
-            <span className="text-xs font-medium text-muted">Find me on</span>
-            {CONTACT.socials.map((soc) => (
-              <a
-                key={soc.title}
-                href={soc.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={soc.title}
-                title={soc.title}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-main/15 text-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"
-              >
-                <i className={soc.icon} />
-              </a>
-            ))}
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.45 }}
-          className="relative"
-        >
-          <div className="absolute -inset-3 rounded-full border border-accent/30" />
-          <div className="absolute -inset-7 rounded-full border border-accent/10" />
-          <img
-            src="/images/portfolio.JPG"
-            alt="Portrait of Jashmine Verdida"
-            className="relative h-56 w-56 rounded-full border-4 border-accent/60 object-cover shadow-[0_0_60px_var(--glow)] md:h-80 md:w-80"
-          />
-        </motion.div>
-      </div>
-
-      <button
-        type="button"
-        aria-label="Scroll to next section"
-        onClick={() => onNavigate('about')}
-        className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2"
-      >
-        <div className="flex h-10 w-6 justify-center rounded-full border-2 border-muted/60 pt-1.5">
-          <div className="scroll-wheel-dot h-2 w-1 rounded-full bg-accent" />
-        </div>
-      </button>
-    </section>
-  )
-}
 
 /* ================= ABOUT + STATS ================= */
 function StatItem({ stat }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, amount: 0.4 })
+  const inView = useInView(ref)
   const value = useCountUp(stat.target, { started: inView })
   return (
     <div ref={ref} className="px-3 py-6 text-center">
@@ -132,14 +29,24 @@ export function About({ onNavigate, onPreviewResume }) {
         <SectionTitle title="About Me" />
 
         <div className="grid gap-6 md:grid-cols-[1.25fr_1fr] md:gap-8">
-          <motion.div {...fadeUp} className="space-y-5">
-            <p className="font-head text-xl font-bold leading-snug md:text-2xl">{ABOUT_LEAD}</p>
+          <div className="space-y-5">
+            <div className="flex items-center gap-5">
+              <img
+                src="/images/portrait.jpg"
+                alt="Portrait of Jashmine Verdida"
+                width="800"
+                height="800"
+                loading="lazy"
+                className="sketch-b h-28 w-28 flex-shrink-0 bg-white object-cover md:h-36 md:w-36"
+              />
+              <p className="font-head text-xl font-bold leading-snug md:text-2xl">{ABOUT_LEAD}</p>
+            </div>
             <p className="text-sm leading-relaxed text-muted md:text-base">{ABOUT_TEXT}</p>
             <div className="flex flex-wrap gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_8px_28px_var(--glow)]"
+                className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-on-accent transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover "
               >
                 Get in touch
               </button>
@@ -155,9 +62,9 @@ export function About({ onNavigate, onPreviewResume }) {
             <blockquote className="border-l-2 border-accent pl-4 text-sm italic leading-relaxed text-main/80 md:text-base">
               {ABOUT_QUOTE}
             </blockquote>
-          </motion.div>
+          </div>
 
-          <motion.ul {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.08 }} className="glass glow-border divide-y divide-main/10 rounded-3xl px-5">
+          <ul className="glass glow-border divide-y divide-main/10 rounded-3xl px-5">
             {ABOUT_FACTS.map((f) => (
               <li key={f.label} className="flex items-start gap-3 py-3.5">
                 <i className={`fas ${f.icon} mt-1 w-4 text-center text-sm text-accent`} />
@@ -167,33 +74,31 @@ export function About({ onNavigate, onPreviewResume }) {
                 </div>
               </li>
             ))}
-          </motion.ul>
+          </ul>
         </div>
 
         <div className="mt-12">
           <h3 className="mb-5 text-center font-head text-lg font-semibold md:text-xl">Core Competencies</h3>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {COMPETENCIES.map((c, i) => (
-              <motion.div
+              <div
                 key={c.title}
-                {...fadeUp}
-                transition={{ ...fadeUp.transition, duration: 0.35, delay: (i % 3) * 0.06 }}
                 className="glass glow-border group relative overflow-hidden rounded-2xl p-5"
               >
                 <span className="absolute right-4 top-3 font-head text-4xl font-extrabold text-main/[0.06] transition-colors duration-300 group-hover:text-accent/20">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/12 text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/12 text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-on-accent">
                   <i className={`fas ${c.icon}`} />
                 </span>
                 <h4 className="mt-4 font-head text-sm font-bold md:text-base">{c.title}</h4>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted md:text-[13px]">{c.desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
 
-        <div className="glass mt-10 grid grid-cols-2 divide-main/10 rounded-3xl md:grid-cols-4 md:divide-x">
+        <div className="glass mt-10 grid grid-cols-3 divide-x divide-main/10 rounded-3xl">
           {STATS.map((s) => <StatItem key={s.label} stat={s} />)}
         </div>
       </div>
@@ -203,9 +108,9 @@ export function About({ onNavigate, onPreviewResume }) {
 
 /* ================= EXPERIENCE ================= */
 const markerTone = {
-  work: 'bg-accent text-white',
-  edu: 'bg-accent2 text-white',
-  org: 'bg-accent3 text-white',
+  work: 'bg-accent text-on-accent',
+  edu: 'bg-accent2 text-on-accent',
+  org: 'bg-accent3 text-on-accent',
 }
 const typeTone = {
   work: 'bg-accent/15 text-accent',
@@ -248,7 +153,7 @@ export function Experience({ onNavigate, onPreviewResume }) {
               <span
                 className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all duration-300 ${
                   i === sel
-                    ? 'scale-110 border-accent bg-accent text-white shadow-[0_0_20px_var(--glow)]'
+                    ? 'scale-110 border-accent bg-accent text-on-accent '
                     : i < sel
                       ? 'border-accent/60 bg-page text-accent'
                       : 'border-main/20 bg-page text-muted group-hover:border-accent/50 group-hover:text-accent'
@@ -265,19 +170,14 @@ export function Experience({ onNavigate, onPreviewResume }) {
         </div>
 
         {/* Detail card */}
-        <AnimatePresence mode="wait">
-          <motion.div
+          <div
             key={sel}
             role="tabpanel"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22 }}
             className="glass glow-border rounded-3xl p-6 md:p-8"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex items-center gap-4">
-                <span className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl shadow-[0_0_16px_var(--glow)] ${markerTone[item.type]}`}>
+                <span className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl ${markerTone[item.type]}`}>
                   <i className={`fas ${item.icon}`} />
                 </span>
                 <div>
@@ -307,7 +207,7 @@ export function Experience({ onNavigate, onPreviewResume }) {
               <button
                 type="button"
                 onClick={onCta}
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_8px_28px_var(--glow)]"
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-on-accent transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover "
               >
                 {item.cta.label} <i className="fas fa-arrow-right text-xs" />
               </button>
@@ -333,8 +233,7 @@ export function Experience({ onNavigate, onPreviewResume }) {
                 </button>
               </div>
             </div>
-          </motion.div>
-        </AnimatePresence>
+          </div>
       </div>
     </section>
   )
@@ -355,10 +254,8 @@ export function TechStack() {
         <SectionTitle title="My Tech Stack" subtitle="Technologies and tools I work with" />
         <div className="grid gap-5 md:grid-cols-2">
           {TECH_GROUPS.map((group, gi) => (
-            <motion.div
+            <div
               key={group.title}
-              {...fadeUp}
-              transition={{ ...fadeUp.transition, duration: 0.4, delay: (gi % 2) * 0.08 }}
               className="glass glow-border rounded-3xl p-5 md:p-6"
             >
               <h3 className="mb-4 flex items-center gap-3 font-head text-base font-semibold md:text-lg">
@@ -372,14 +269,14 @@ export function TechStack() {
                 {group.items.map((t) => (
                   <div
                     key={t.name}
-                    className="glass flex flex-col items-center gap-1.5 rounded-xl px-1 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_8px_24px_var(--glow)]"
+                    className="glass flex flex-col items-center gap-1.5 rounded-xl px-1 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 "
                   >
                     <i className={`${t.icon} text-xl ${toneColor[group.tone] ?? 'text-accent2'}`} />
                     <span className="text-center text-[11px] font-medium leading-tight text-muted">{t.name}</span>
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
@@ -390,14 +287,14 @@ export function TechStack() {
 /* ================= PROJECTS (horizontal gallery) ================= */
 const PROJECTS_PREVIEW = 6
 
+// A project behind a login is reachable, but it is not honest to call it "Live".
+const isLive = (p) => p.link.startsWith('http') && !p.loginRequired
+
 function ProjectCard({ p }) {
-  const live = p.link.startsWith('http')
+  const live = isLive(p)
+  const hasLink = p.link.startsWith('http')
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.3 }}
+    <article
       className="glass glow-border group flex flex-col overflow-hidden rounded-3xl"
     >
       <div className="relative flex h-32 items-center justify-center overflow-hidden" style={{ background: p.gradient }}>
@@ -412,37 +309,35 @@ function ProjectCard({ p }) {
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-head text-lg font-bold">{p.name}</h3>
+        <p className="mt-1 text-sm font-bold">{p.label}</p>
+        {p.role && <p className="text-sm text-muted">My role: {p.role}</p>}
         <p className="mt-2 flex-1 text-xs leading-relaxed text-muted md:text-[13px]">{p.desc}</p>
         <div className="mt-4 flex flex-wrap gap-1.5">
           {p.tech.map((t) => (
             <span key={t} className="rounded-full bg-accent/12 px-2.5 py-0.5 text-[11px] font-semibold text-accent">{t}</span>
           ))}
         </div>
-        <div className="mt-4 border-t border-main/10 pt-3">
-          {live ? (
+        {hasLink && (
+          <div className="mt-4 border-t border-main/10 pt-3">
             <a
               href={p.link}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-all duration-300 hover:gap-3"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-accent underline underline-offset-4"
             >
-              View Live Project <i className="fas fa-arrow-up-right-from-square text-xs" />
+              {live ? 'View live project' : 'Open login page'} <i className="fas fa-arrow-up-right-from-square text-xs" />
             </a>
-          ) : (
-            <span className="inline-flex items-center gap-2 text-xs font-medium text-muted">
-              <i className="fas fa-lock text-[10px]" /> No public link yet
-            </span>
-          )}
-        </div>
+          </div>
+        )}
       </div>
-    </motion.article>
+    </article>
   )
 }
 
 const AI_TECH = /\b(AI|GPT|NLP|CNN|Gemma)\b/i
 const PROJECT_FILTERS = [
   { value: 'all', label: 'All', test: () => true },
-  { value: 'live', label: 'Live', test: (p) => p.link.startsWith('http') },
+  { value: 'live', label: 'Live', test: isLive },
   { value: 'ai', label: 'AI-powered', test: (p) => p.tech.some((t) => AI_TECH.test(t)) },
   { value: 'mobile', label: 'Mobile', test: (p) => p.tech.some((t) => /React Native/i.test(t)) },
 ]
@@ -469,7 +364,7 @@ export function Projects() {
               onClick={() => { setFilter(f.value); setShowAll(false) }}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-300 md:text-sm ${
                 filter === f.value
-                  ? 'bg-accent text-white shadow-[0_0_20px_var(--glow)]'
+                  ? 'bg-accent text-on-accent '
                   : 'glass text-muted hover:text-main'
               }`}
             >

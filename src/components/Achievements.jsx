@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
 import { SectionTitle } from './Chrome'
 import { FEATURED_MILESTONES, ACHIEVEMENTS, ACHIEVEMENT_STATS, ACHIEVEMENT_FILTERS } from '../data'
 
@@ -66,11 +65,7 @@ function Lightbox({ items, index, onClose, onChange }) {
   })
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
+    <div
       role="dialog"
       aria-modal="true"
       aria-label={item.title}
@@ -122,7 +117,7 @@ function Lightbox({ items, index, onClose, onChange }) {
           {items.length > 1 && <span className="ml-2 tabular-nums">({index + 1}/{items.length})</span>}
         </p>
       </div>
-    </motion.div>
+    </div>
   )
 }
 
@@ -139,11 +134,7 @@ const matchKey = (m, key) => m.title.includes(key)
 function MilestoneCard({ m, featured = false, onOpen }) {
   const tone = milestoneTone[m.tone]
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.3 }}
+    <article
       className="glass glow-border relative flex flex-col overflow-hidden rounded-3xl p-4 md:p-5"
     >
       <div className={`relative mb-4 overflow-hidden rounded-2xl border border-main/10 ${featured ? 'aspect-[16/10]' : 'aspect-video'}`}>
@@ -184,7 +175,7 @@ function MilestoneCard({ m, featured = false, onOpen }) {
         <i className="fas fa-building mr-1.5 text-accent" />
         {m.org}
       </p>
-    </motion.article>
+    </article>
   )
 }
 
@@ -237,12 +228,9 @@ export function Achievements() {
           </button>
         </div>
       </div>
-
-      <AnimatePresence>
         {lb !== null && (
           <Lightbox items={gallery} index={lb} onClose={() => setLb(null)} onChange={setLb} />
         )}
-      </AnimatePresence>
     </section>
   )
 }
@@ -270,11 +258,7 @@ const PAGE_SIZE = 9
 
 function AwardCard({ a }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.25 }}
+    <div
       className="glass glow-border flex gap-4 rounded-2xl p-4"
     >
       <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-accent/12 text-accent">
@@ -295,7 +279,7 @@ function AwardCard({ a }) {
         </p>
         <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted">{a.desc}</p>
       </div>
-    </motion.div>
+    </div>
   )
 }
 
@@ -309,7 +293,7 @@ export function AwardsWall() {
   return (
     <section id="awards" className="deck-section">
       <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-20">
-        <SectionTitle title="Awards & Recognition" subtitle="From podium finishes to professional training — everything in one place" />
+        <SectionTitle title="Awards & Recognition" subtitle="From podium finishes to professional training, everything in one place" />
 
         <div className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-4">
           {ACHIEVEMENT_STATS.map((s) => {
@@ -334,7 +318,7 @@ export function AwardsWall() {
               onClick={() => { setFilter(f.value); setExpanded(false) }}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-300 md:text-sm ${
                 filter === f.value
-                  ? 'bg-accent text-white shadow-[0_0_20px_var(--glow)]'
+                  ? 'bg-accent text-on-accent '
                   : 'glass text-muted hover:text-main'
               }`}
             >
