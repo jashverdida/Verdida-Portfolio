@@ -1,34 +1,30 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { BUGS } from './bugs'
+import { readStore, removeStore, writeStore } from './storage'
 
-export function useTypewriter(texts, { typeSpeed = 95, deleteSpeed = 55, holdMs = 2000, startDelay = 900 } = {}) {
-  const [text, setText] = useState('')
-  useEffect(() => {
-    let textIndex = 0, charIndex = 0, isDeleting = false, timer
-    const tick = () => {
-      const current = texts[textIndex]
-      charIndex = isDeleting ? charIndex - 1 : charIndex + 1
-      setText(current.substring(0, charIndex))
-      let speed = isDeleting ? deleteSpeed : typeSpeed
-      if (!isDeleting && charIndex === current.length) { speed = holdMs; isDeleting = true }
-      else if (isDeleting && charIndex === 0) { isDeleting = false; textIndex = (textIndex + 1) % texts.length; speed = 400 }
-      timer = setTimeout(tick, speed)
-    }
-    timer = setTimeout(tick, startDelay)
-    return () => clearTimeout(timer)
-  }, [texts, typeSpeed, deleteSpeed, holdMs, startDelay])
-  return text
+export const prefersReducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** Eased count from 0 to target. Progress is clamped, so it can never leave 0..target. */
+export function countUpValue(elapsed, duration, target) {
+  const p = Math.min(Math.max(elapsed / duration, 0), 1)
+  return Math.floor((1 - Math.pow(1 - p, 3)) * target)
 }
 
 export function useCountUp(target, { duration = 1600, started = true } = {}) {
   const [value, setValue] = useState(0)
   useEffect(() => {
     if (!started) return
+    if (prefersReducedMotion()) { setValue(target); return }
     let raf
-    const t0 = performance.now()
+    // Take the start time from the first frame, not performance.now(). A frame's
+    // timestamp can be older than the moment this effect ran, which used to make
+    // the elapsed time negative and show values like "-46+".
+    let t0 = null
     const step = (now) => {
-      const p = Math.min((now - t0) / duration, 1)
-      setValue(Math.floor((1 - Math.pow(1 - p, 3)) * target))
-      if (p < 1) raf = requestAnimationFrame(step)
+      if (t0 === null) t0 = now
+      setValue(countUpValue(now - t0, duration, target))
+      if (now - t0 < duration) raf = requestAnimationFrame(step)
     }
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
@@ -36,32 +32,69 @@ export function useCountUp(target, { duration = 1600, started = true } = {}) {
   return value
 }
 
-export function useTheme() {
-  const [light, setLight] = useState(() => localStorage.getItem('theme') === 'light')
+/** True once the element has been on screen. */
+export function useInView(ref, threshold = 0.4) {
+  const [seen, setSeen] = useState(false)
   useEffect(() => {
-    document.documentElement.classList.toggle('light', light)
-    localStorage.setItem('theme', light ? 'light' : 'dark')
-  }, [light])
-  return [light, setLight]
+    const el = ref.current
+    if (!el || seen) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setSeen(true) }, { threshold })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [ref, seen, threshold])
+  return seen
 }
 
-// Tracks which vertical deck section is in view, for nav highlighting.
-export function useActiveSection(deckRef, sectionIds) {
+export function useTheme() {
+  const [dark, setDark] = useState(() => readStore('theme') === 'dark')
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark)
+    writeStore('theme', dark ? 'dark' : 'light')
+  }, [dark])
+  return [dark, setDark]
+}
+
+// Tracks which section is in view, for nav highlighting.
+export function useActiveSection(sectionIds) {
   const [active, setActive] = useState(sectionIds[0])
   useEffect(() => {
-    const deck = deckRef.current
-    if (!deck) return
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id) })
       },
-      { root: deck, rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
     )
     sectionIds.forEach((id) => {
       const el = document.getElementById(id)
       if (el) observer.observe(el)
     })
     return () => observer.disconnect()
-  }, [deckRef, sectionIds])
+  }, [sectionIds])
   return active
+}
+
+const HUNT_KEY = 'bug-hunt'
+
+function loadCaught() {
+  try {
+    const saved = JSON.parse(readStore(HUNT_KEY))
+    return Array.isArray(saved) ? BUGS.map((b) => b.id).filter((id) => saved.includes(id)) : []
+  } catch {
+    return []
+  }
+}
+
+/** Bug Hunt progress. Works in memory when localStorage is unavailable. */
+export function useBugHunt() {
+  const [caught, setCaught] = useState(loadCaught)
+  const catchBug = useCallback((id) => {
+    setCaught((prev) => {
+      if (prev.includes(id)) return prev
+      const next = [...prev, id]
+      writeStore(HUNT_KEY, JSON.stringify(next))
+      return next
+    })
+  }, [])
+  const reset = useCallback(() => { removeStore(HUNT_KEY); setCaught([]) }, [])
+  return { caught, total: BUGS.length, catchBug, reset }
 }

@@ -1,145 +1,78 @@
-import { useEffect, useState } from 'react'
-import { CONTACT, NAV_LINKS } from '../data'
+import { useEffect, useRef, useState } from 'react'
+import { SECTIONS } from '../data'
+import Icon from './Icons'
 
-export default function Navbar({ active, scrolled, light, onToggleTheme, onNavigate, onPreviewResume }) {
+export default function Navbar({ active, dark, onToggleTheme }) {
   const [open, setOpen] = useState(false)
+  const toggleRef = useRef(null)
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      toggleRef.current?.focus()
+    }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [open])
 
-  const go = (e, href) => {
-    e.preventDefault()
-    setOpen(false)
-    onNavigate(href.slice(1))
-  }
+  const quick = 'flex h-11 items-center px-1.5 text-[0.9rem] font-bold underline-offset-[6px] hover:underline sm:px-2.5 sm:text-base'
 
   return (
-    <>
-      <nav
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? 'glass nav-scrolled shadow-lg shadow-black/20'
-            : 'bg-transparent hover:bg-deep/70 hover:shadow-lg hover:shadow-black/20 hover:backdrop-blur-xl'
-        }`}
-      >
-        <div className={`mx-auto flex max-w-6xl items-center justify-between px-5 transition-all duration-300 ${scrolled ? 'h-14' : 'h-16'}`}>
-          <a href="#hero" onClick={(e) => go(e, '#hero')} className="font-head text-xl font-bold tracking-tight">
-            Jashmine.<span className="text-accent">Dev</span>
-          </a>
+    <header className="fixed inset-x-0 top-0 z-40 border-b-[3px] border-line bg-page px-3 sm:px-5">
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-1">
+        <a href="#hero" className="flex h-11 items-center font-head text-xl font-extrabold tracking-tight">
+          <span className="sm:hidden">JV<span className="sr-only">, Jashmine Verdida</span></span>
+          <span className="hidden sm:inline">Jashmine Verdida</span>
+        </a>
 
-          <div className="flex items-center gap-3">
-            <ul className="hidden items-center gap-1 lg:flex">
-              {NAV_LINKS.map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    onClick={(e) => go(e, l.href)}
-                    className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${
-                      active === l.href.slice(1)
-                        ? 'bg-accent/15 text-accent'
-                        : 'text-muted hover:bg-main/8 hover:text-main'
-                    }`}
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label="Toggle light/dark theme"
-              className="glass glow-border flex h-9 w-9 items-center justify-center rounded-full text-accent transition-transform duration-300 hover:rotate-12"
-            >
-              <i className={`fas ${light ? 'fa-moon' : 'fa-sun'}`} />
-            </button>
-
-            <a
-              href="#contact"
-              onClick={(e) => go(e, '#contact')}
-              className="hidden rounded-full border-2 border-accent bg-accent px-5 py-1.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-page hover:text-accent hover:shadow-[0_0_24px_var(--glow)] sm:inline-block"
-            >
-              Contact Me
-            </a>
-
-            <button
-              type="button"
-              aria-label="Toggle navigation"
-              aria-expanded={open}
-              onClick={() => setOpen(!open)}
-              className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
-            >
-              <span className={`h-0.5 w-6 rounded bg-main transition-all duration-300 ${open ? 'translate-y-2 rotate-45' : ''}`} />
-              <span className={`h-0.5 w-6 rounded bg-main transition-all duration-300 ${open ? 'opacity-0' : ''}`} />
-              <span className={`h-0.5 w-6 rounded bg-main transition-all duration-300 ${open ? '-translate-y-2 -rotate-45' : ''}`} />
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      {/* Mobile overlay */}
-      <div
-        aria-hidden={!open}
-        className={`fixed inset-0 z-30 flex flex-col items-center justify-center bg-deep/95 px-8 backdrop-blur-xl transition-all duration-400 lg:hidden ${
-          open ? 'visible opacity-100' : 'invisible opacity-0'
-        }`}
-      >
-        <ul className="w-full max-w-xs space-y-1">
-          {[...NAV_LINKS, { href: '#contact', label: 'Contact', icon: 'fa-envelope' }].map((l, i) => {
-            const isActive = active === l.href.slice(1)
-            return (
-              <li
-                key={l.href}
-                style={{ transitionDelay: open ? `${i * 50}ms` : '0ms' }}
-                className={`transition-all duration-400 ${open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
-              >
-                <a
-                  href={l.href}
-                  onClick={(e) => go(e, l.href)}
-                  className={`flex items-center gap-4 rounded-2xl px-4 py-3 font-head text-xl font-semibold transition-colors ${
-                    isActive ? 'bg-accent/15 text-accent' : 'text-main hover:bg-main/8 hover:text-accent'
-                  }`}
-                >
-                  <i className={`fas ${l.icon} w-6 text-center text-base text-accent`} />
+        <div className="flex items-center">
+          {/* Always visible, at every width: one click to the things recruiters need. */}
+          <a href="#projects" aria-current={active === 'projects' ? 'true' : undefined} className={`${quick} ${active === 'projects' ? 'underline decoration-[3px]' : ''}`}>Projects</a>
+          <ul className="hidden items-center lg:flex">
+            {SECTIONS.filter((l) => !['hero', 'projects', 'contact'].includes(l.id)).map((l) => (
+              <li key={l.id}>
+                <a href={`#${l.id}`} aria-current={active === l.id ? 'true' : undefined} className={`${quick} ${active === l.id ? 'underline decoration-[3px]' : ''}`}>
                   {l.label}
                 </a>
               </li>
-            )
-          })}
-        </ul>
-
-        <div
-          style={{ transitionDelay: open ? '350ms' : '0ms' }}
-          className={`mt-8 flex flex-col items-center gap-5 transition-all duration-400 ${open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
-        >
-          <button
-            type="button"
-            onClick={() => { setOpen(false); onPreviewResume() }}
-            className="rounded-full border-2 border-accent px-6 py-2 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
-          >
-            <i className="fas fa-file-alt mr-2" /> Preview Resume
-          </button>
-          <div className="flex gap-3">
-            {CONTACT.socials.map((soc) => (
-              <a
-                key={soc.title}
-                href={soc.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={soc.title}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-main/15 text-muted transition-colors hover:border-accent hover:text-accent"
-              >
-                <i className={soc.icon} />
-              </a>
             ))}
-          </div>
+          </ul>
+          <a href="#contact" aria-current={active === 'contact' ? 'true' : undefined} className={`${quick} ${active === 'contact' ? 'underline decoration-[3px]' : ''}`}>Contact</a>
+
+          <button type="button" onClick={onToggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} className="flex h-11 w-11 items-center justify-center">
+            <Icon name={dark ? 'sun' : 'moon'} />
+          </button>
+          <button
+            ref={toggleRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen(!open)}
+            className="flex h-11 w-11 items-center justify-center lg:hidden"
+          >
+            {open ? <Icon name="close" /> : (
+              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <path d="M3.5 6.300c5.700-.4 11.300-.3 17-.1M3.700 12.200c5.500.2 11 .1 16.500-.2M3.5 17.900c5.700-.3 11.300-.2 16.800.1" />
+              </svg>
+            )}
+          </button>
         </div>
-      </div>
-    </>
+      </nav>
+
+      {open && (
+        <ul id="site-menu" className="-mx-3 border-t-[3px] border-line px-3 py-3 sm:-mx-5 sm:px-5 lg:hidden">
+          {SECTIONS.map((l) => (
+            <li key={l.id}>
+              <a href={`#${l.id}`} onClick={() => setOpen(false)} className="flex min-h-11 items-center font-head text-xl font-bold">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
   )
 }
