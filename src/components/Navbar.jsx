@@ -22,8 +22,8 @@ export default function Navbar({ active, dark, onToggleTheme, onPreviewResume })
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b-[3px] border-line bg-page px-3 sm:px-5">
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-1">
-        <a href="#hero" aria-label="Jashmine Verdida, back to top" className="flex h-11 items-center font-head text-xl font-extrabold tracking-tight">
-          <span className="sm:hidden">JV</span>
+        <a href="#hero" className="flex h-11 items-center font-head text-xl font-extrabold tracking-tight">
+          <span className="sm:hidden">JV<span className="sr-only">, Jashmine Verdida</span></span>
           <span className="hidden sm:inline">Jashmine Verdida</span>
         </a>
 

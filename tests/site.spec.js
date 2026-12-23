@@ -153,5 +153,41 @@ test('a case study opens, and only projects with a link show one', async ({ page
   await expect(hermes.getByText('Key decisions')).toBeVisible()
 })
 
+test('the page follows the approved order', async ({ page }) => {
+  await page.goto('/')
+  const ids = await page.locator('main > section').evaluateAll((els) => els.map((el) => el.id))
+  expect(ids).toEqual(['hero', 'projects', 'experience', 'skills', 'awards', 'about', 'contact'])
+})
+
+test('award counts match what is listed, and events sit behind Show all', async ({ page }) => {
+  await page.goto('/')
+  const awards = page.locator('#awards')
+  await expect(awards.getByRole('heading', { name: '7 hackathons' }).locator('xpath=following-sibling::ul/li')).toHaveCount(7)
+  await expect(awards.locator('#events')).toBeHidden()
+  await awards.getByRole('button', { name: 'Show all 10 events and seminars' }).click()
+  await expect(awards.locator('#events li')).toHaveCount(10)
+})
+
+test('award photos open, move with arrow keys, and give focus back', async ({ page }) => {
+  await page.goto('/')
+  const opener = page.getByRole('button', { name: /View photo: Lambo 2026/ })
+  await opener.click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('Champion')
+  await page.keyboard.press('ArrowRight')
+  await expect(dialog).toContainText('PSITE CV Innovation Challenge')
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(opener).toBeFocused()
+})
+
+test('images load and the contact form asks for every field', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => document.querySelectorAll('img').forEach((i) => { i.loading = 'eager' }))
+  await expect.poll(() => page.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).map((i) => i.src))).toEqual([])
+  await page.getByRole('button', { name: 'Send message' }).click()
+  await expect(page.locator('#contact form :invalid')).toHaveCount(4)
+})
+
 // TODO (Jash): catching a bug opens its ticket
 // TODO (Jash): bug hunt progress is still there after a reload
