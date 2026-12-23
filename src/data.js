@@ -2,22 +2,12 @@
 
 export const SECTIONS = [
   { id: 'hero', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Tech Stack' },
   { id: 'projects', label: 'Projects' },
-  { id: 'achievements', label: 'Milestones' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
   { id: 'awards', label: 'Awards' },
+  { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
-]
-
-export const NAV_LINKS = [
-  { href: '#about', label: 'About', icon: 'fa-user' },
-  { href: '#experience', label: 'Experience', icon: 'fa-briefcase' },
-  { href: '#skills', label: 'Tech Stack', icon: 'fa-code' },
-  { href: '#projects', label: 'Projects', icon: 'fa-folder-open' },
-  { href: '#achievements', label: 'Milestones', icon: 'fa-trophy' },
-  { href: '#awards', label: 'Awards', icon: 'fa-medal' },
 ]
 
 export const ROLE = 'QA Engineer & Web Developer'
@@ -155,11 +145,11 @@ export const TECH_GROUPS = [
 
 // `hidden: true` keeps a project's data but takes it off the page. These have no
 // screenshot, video, repo or case study yet. Add one, then delete the flag.
+// They also need `kinds` (live, ai, mobile) for the filters.
 const ALL_PROJECTS = [
   {
     name: 'AEROGA', year: '2026', icon: 'fa-network-wired',
     label: 'Project', hidden: true,
-    gradient: 'linear-gradient(135deg, #1a237e, #0d47a1)',
     tech: ['Java 17', 'Spring Boot 3', 'MongoDB', 'JWT'],
     desc: 'A full-stack API gateway with JWT authentication, sliding-window rate limiting per API key, full request logging with latency tracking, and 14 REST endpoints via OpenAPI/Swagger. Backend on Railway, React dashboard on Vercel.',
     link: '#',
@@ -167,31 +157,13 @@ const ALL_PROJECTS = [
   {
     name: 'ACADUS', year: '2025', icon: 'fa-graduation-cap',
     label: 'Project', hidden: true,
-    gradient: 'linear-gradient(135deg, #00695c, #26a69a)',
     tech: ['C#', 'Razor MVC', 'SQL'],
     desc: 'A centralized academic performance tracking platform with role-based access for students, teachers, and administrators, featuring real-time grade viewing and automated report generation.',
     link: '#',
   },
   {
-    name: 'Project FIRA', year: '2025', icon: 'fa-fire',
-    label: 'Capstone project', role: 'QA Engineer and Tech Writer',
-    gradient: 'linear-gradient(135deg, #b71c1c, #f4511e)',
-    tech: ['React', 'React Native', 'CNN', 'Google Maps'],
-    desc: 'A web and mobile fire incident reporting app using a CNN-based likelihood model to validate images, with a real-time Google Maps visualization dashboard for citizens and fire response units.',
-    link: 'https://projectfira.vercel.app/',
-  },
-  {
-    name: 'CURA', year: '2026', icon: 'fa-ambulance',
-    label: 'Hackathon prototype', role: 'QA Engineer and Web Developer',
-    gradient: 'linear-gradient(135deg, #283593, #5c6bc0)',
-    tech: ['React Native', 'Supabase', 'Edge AI', 'NLP'],
-    desc: 'A fault-tolerant emergency coordination platform using Edge AI for localized hazard reporting. Dispatchers use a tactical dashboard for resource-based routing, fleet tracking, and automated NLP chat escalation.',
-    link: 'https://verpto-cura.vercel.app/',
-  },
-  {
     name: 'RUFUS', year: '2026', icon: 'fa-coins',
     label: 'Project', hidden: true,
-    gradient: 'linear-gradient(135deg, #1b5e20, #66bb6a)',
     tech: ['React', 'GPT-4o-mini', 'AI'],
     desc: 'A secure microfinance productivity tool allowing MSME borrowers to digitize financial ledgers. Loan officers use a centralized dashboard with zero-temperature AI data extraction and automated credit scoring.',
     link: '#',
@@ -199,23 +171,20 @@ const ALL_PROJECTS = [
   {
     name: 'ELIXER', year: '2026', icon: 'fa-heartbeat',
     label: 'Hackathon prototype', hidden: true,
-    gradient: 'linear-gradient(135deg, #880e4f, #ec407a)',
     tech: ['React', 'FastAPI', 'GPT-4o'],
     desc: 'A bilingual personal health navigator allowing underserved Filipino users to safely triage medical symptoms in their native language, with context-aware conversational AI and strict emergency escalation triggers.',
     link: '#',
   },
   {
-    name: 'Prospect Analyzer', year: '2026', icon: 'fa-chart-line',
-    label: 'Internship project, login required', loginRequired: true,
-    gradient: 'linear-gradient(135deg, #006064, #26c6da)',
+    name: 'Prospect Analyzer', year: '2026',
+    label: 'Internship project, login required', role: 'QA Lead Intern', loginRequired: true, kinds: ['ai'],
     tech: ['Angular', 'C#', 'AI', 'SaaS'],
-    desc: 'A credit-based B2B SaaS platform aggregating data across Google, web, and social channels to deliver standardized digital presence scores and AI-generated summaries for lead prioritization.',
+    desc: 'A credit-based B2B platform that scores how a business shows up on Google, the web and social channels. I tested how it gathers data across those channels and checked the API connection between the Angular frontend and the C# backend.',
     link: 'https://prospect-analyzer.n-compass.online/login?returnUrl=%2F',
   },
   {
     name: 'O.L.E.A.', year: '2026', icon: 'fa-file-export',
     label: 'Hackathon prototype', hidden: true,
-    gradient: 'linear-gradient(135deg, #e65100, #ffa726)',
     tech: ['C#', 'Python', 'Automation'],
     desc: 'Optimal Logistics Extraction Automation: a high-speed data pipeline built for a competitive logistics hackathon to automate conversion of unstructured shipping contracts into Excel and JSON formats.',
     link: '#',
@@ -223,7 +192,6 @@ const ALL_PROJECTS = [
   {
     name: 'Hotel Asia Website', year: '2026', icon: 'fa-hotel',
     label: 'Project', hidden: true,
-    gradient: 'linear-gradient(135deg, #4a148c, #ab47bc)',
     tech: ['C#', 'ASP.NET', 'Responsive'],
     desc: 'A modern, mobile-responsive hotel website built in C# showcasing rooms, facilities, dining, and location while streamlining guest inquiries and bookings.',
     link: '#',
@@ -231,24 +199,14 @@ const ALL_PROJECTS = [
   {
     name: 'EXPoints', year: '2025', icon: 'fa-gamepad',
     label: 'Project', hidden: true,
-    gradient: 'linear-gradient(135deg, #311b92, #7e57c2)',
     // Stack is Next.js and Supabase, but Jash has not confirmed it for publishing yet.
     tech: [],
     desc: 'A web platform centralizing video game reviews where users earn XP points, rate, and comment, with role-based access, customizable profiles, and admin moderation tools.',
     link: '#',
   },
   {
-    name: 'FourFaced', year: '2026', icon: 'fa-film',
-    label: 'Hackathon prototype', role: 'AI Engineer and QA Engineer, two-person team',
-    gradient: 'linear-gradient(135deg, #311b92, #7c4dff)',
-    tech: ['Gemma', 'AI', 'Video Captioning'],
-    desc: 'A video captioning app that watches a short clip and writes four captions in four voices: formal, sarcastic, tech humor, and everyday humor. Each caption is backed by evidence of what the model actually saw on screen. Built by Team VERPTO for the AMD Developer Hackathon ACT II, Track 2.',
-    link: 'http://four-faced-demo.vercel.app/',
-  },
-  {
     name: 'Jeswelry', year: '2026', icon: 'fa-gem',
     label: 'Project', hidden: true,
-    gradient: 'linear-gradient(135deg, #6a1b4d, #d4a574)',
     tech: ['React', 'TypeScript', 'Tailwind CSS v4', 'Zustand', 'Supabase'],
     desc: 'A full-stack fine jewelry e-commerce storefront and boutique admin portal featuring catalog pagination, inventory CRUD, and GCash/InstaPay QR checkout flows. Modular state management and role-based access across guest, user, and admin tiers, with end-to-end validation of cart, checkout, and order lifecycle edge cases.',
     link: '#',

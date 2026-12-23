@@ -2,7 +2,8 @@ import { useCallback, useRef, useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import { Toast } from './components/Chrome'
-import { About, Experience, TechStack, Projects } from './components/Sections'
+import Projects from './components/Projects'
+import { About, Experience, TechStack } from './components/Sections'
 import { Achievements, AwardsWall } from './components/Achievements'
 import Contact from './components/Contact'
 import ResumeModal from './components/ResumeModal'
@@ -34,12 +35,12 @@ export default function App() {
 
       <main id="main">
         <Hero hunt={hunt} onPreviewResume={openResume} />
-        <About onNavigate={navigate} onPreviewResume={openResume} />
+        <Projects hunt={hunt} />
         <Experience onNavigate={navigate} onPreviewResume={openResume} />
         <TechStack />
-        <Projects />
         <Achievements />
         <AwardsWall />
+        <About onNavigate={navigate} onPreviewResume={openResume} />
         <Contact onToast={showToast} onNavigate={navigate} onPreviewResume={openResume} />
       </main>
 

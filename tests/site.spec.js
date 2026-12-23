@@ -60,11 +60,13 @@ test('resume preview renders, exports, and closes with Escape', async ({ page })
 test('project filters change the list, and login-only projects are not Live', async ({ page }) => {
   await page.goto('/')
   const projects = page.locator('#projects')
-  await projects.getByRole('tab', { name: /^Live/ }).click()
+  await projects.getByRole('button', { name: /^Live/ }).click()
   await expect(projects.locator('article')).toHaveCount(3)
   await expect(projects.getByText('Prospect Analyzer')).toHaveCount(0)
-  await projects.getByRole('tab', { name: /^Mobile/ }).click()
+  await projects.getByRole('button', { name: /^Mobile/ }).click()
   await expect(projects.locator('article')).toHaveCount(2)
+  await projects.getByRole('button', { name: /^All/ }).click()
+  await expect(projects.locator('article')).toHaveCount(5)
 })
 
 test('theme choice is saved', async ({ page }) => {
@@ -90,9 +92,9 @@ test('reduced motion stops all animation', async ({ page }) => {
 
 test('only projects with something to show are listed', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('#projects article h3')).toHaveText(['Project FIRA', 'CURA', 'Prospect Analyzer', 'FourFaced'])
+  await expect(page.locator('#projects article').locator('h3, h4').filter({ hasNotText: /^(Problem|What|Tools)/ })).toHaveText(['CURA', 'Project FIRA', 'Hermes QA Automation Bridge', 'FourFaced', 'Prospect Analyzer'])
   await expect(page.getByText('Internship project, login required')).toBeVisible()
-  await expect(page.locator('#projects article', { hasText: 'CURA' })).toContainText('My role: QA Engineer and Web Developer')
+  await expect(page.locator('#projects article').first()).toContainText('My role: QA Engineer and Web Developer')
   await expect(page.getByText('Projects Built')).toHaveCount(0)
 })
 
@@ -121,12 +123,34 @@ test('the character is visible on a phone without scrolling', async ({ page, isM
   await expect(page.getByRole('button', { name: /BUG-001/ })).toBeInViewport({ ratio: 1 })
 })
 
-test('the hero has at most three moving elements, and the glasses never move', async ({ page }) => {
+test('no screen has more than three moving elements, and the glasses never move', async ({ page }) => {
   await page.goto('/')
-  const moving = await page.evaluate(() => document.getAnimations().map((a) => a.effect.target.getAttribute('class')))
-  expect(moving.sort()).toEqual(['bug-wiggle', 'char-eyes', 'cursor-blink'])
+  const screens = await page.evaluate(() => {
+    const counts = []
+    document.documentElement.style.scrollBehavior = 'auto'
+    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 4) {
+      window.scrollTo(0, y)
+      const visible = document.getAnimations().filter((a) => {
+        const r = a.effect.target.getBoundingClientRect()
+        return r.bottom > 0 && r.top < innerHeight
+      })
+      counts.push(visible.length)
+    }
+    return counts
+  })
+  expect(screens[0]).toBeGreaterThan(0)
+  expect(Math.max(...screens)).toBeLessThanOrEqual(3)
   const glasses = await page.locator('#glasses').evaluate((el) => el.closest('.char-eyes') === null && el.getAnimations().length === 0)
   expect(glasses).toBe(true)
+})
+
+test('a case study opens, and only projects with a link show one', async ({ page }) => {
+  await page.goto('/')
+  const hermes = page.locator('#projects article', { hasText: 'Hermes QA Automation Bridge' })
+  await expect(hermes.getByRole('link')).toHaveCount(0)
+  await expect(hermes.getByText('What was built')).toBeHidden()
+  await hermes.getByText('View case study').click()
+  await expect(hermes.getByText('What was built')).toBeVisible()
 })
 
 // TODO (Jash): catching a bug opens its ticket

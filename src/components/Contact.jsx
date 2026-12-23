@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { SectionTitle } from './Chrome'
-import { CONTACT, NAV_LINKS } from '../data'
+import { CONTACT, SECTIONS } from '../data'
 
 const MAX_MESSAGE = 1000
 
@@ -180,7 +180,7 @@ export default function Contact({ onToast, onNavigate, onPreviewResume }) {
             <nav aria-label="Footer">
               <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Explore</h3>
               <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-1">
-                {[{ href: '#hero', label: 'Home' }, ...NAV_LINKS].map((l) => (
+                {SECTIONS.map((s) => ({ href: `#${s.id}`, label: s.label })).map((l) => (
                   <li key={l.href}>
                     <a
                       href={l.href}

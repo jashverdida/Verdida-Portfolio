@@ -1,0 +1,128 @@
+import { useState } from 'react'
+import { CASE_STUDIES } from '../caseStudies'
+import { PROJECTS } from '../data'
+import { Bug } from './BugHunt'
+import { SectionTitle } from './Chrome'
+import HermesDiagram from './HermesDiagram'
+import Icon from './Icons'
+
+const FILTERS = [
+  { value: 'all', label: 'All' },
+  { value: 'live', label: 'Live' },
+  { value: 'ai', label: 'AI-powered' },
+  { value: 'mobile', label: 'Mobile' },
+]
+const matches = (filter) => (p) => filter === 'all' || p.kinds.includes(filter)
+
+function Part({ title, children }) {
+  return (
+    <div>
+      <h4 className="font-head text-lg">{title}</h4>
+      <div className="mt-1 leading-relaxed">{children}</div>
+    </div>
+  )
+}
+
+function CaseStudy({ p, flip, hunt }) {
+  return (
+    <article className="border-t-[3px] border-line py-10 first:border-t-0 first:pt-0">
+      <div className={p.shot ? 'grid items-start gap-8 lg:grid-cols-2' : ''}>
+        {p.shot && (
+          <img src={p.shot} alt={p.shotAlt} width="1280" height="718" loading="lazy" className={`frame h-auto w-full ${flip ? 'lg:order-2' : ''}`} />
+        )}
+        <div className={p.shot ? '' : 'max-w-3xl'}>
+          <p className="font-bold text-accent3">{p.label}, {p.year}</p>
+          <h3 className="mt-1 font-head text-3xl leading-tight md:text-4xl">{p.name}</h3>
+          <p className="mt-3 text-lg leading-relaxed">{p.summary}</p>
+          <dl className="mt-4 space-y-2">
+            <div><dt className="inline font-bold">My role: </dt><dd className="inline">{p.role}</dd></div>
+            <div><dt className="inline font-bold">Result: </dt><dd className="inline">{p.result}</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      {p.diagram && (
+        <div className="relative mt-8">
+          <HermesDiagram />
+          <Bug id="BUG-002" hunt={hunt} className="absolute -top-12 right-1 w-14 md:right-6 md:w-16" />
+        </div>
+      )}
+
+      <details className="case group mt-6">
+        <summary className="btn">
+          <span className="group-open:hidden">View case study</span>
+          <span className="hidden group-open:inline">Hide case study</span>
+          <span className="sr-only">: {p.name}</span>
+        </summary>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {p.problemAndBuilt
+            ? <Part title="Problem and what was built">{p.problemAndBuilt}</Part>
+            : <><Part title="Problem">{p.problem}</Part><Part title="What was built">{p.built}</Part></>}
+          <Part title="What I did">
+            <ul className="list-disc space-y-1 pl-5">{p.did.map((d) => <li key={d}>{d}</li>)}</ul>
+          </Part>
+          <Part title="Tools">{p.tools.join(', ')}</Part>
+        </div>
+      </details>
+      {p.link && (
+        <a href={p.link} target="_blank" rel="noreferrer" className="text-link mt-4">
+          Open the live site <span className="sr-only">for {p.name}</span><Icon name="arrow" />
+        </a>
+      )}
+    </article>
+  )
+}
+
+export default function Projects({ hunt }) {
+  const [filter, setFilter] = useState('all')
+  const studies = CASE_STUDIES.filter(matches(filter))
+  const more = PROJECTS.filter(matches(filter))
+  const all = [...CASE_STUDIES, ...PROJECTS]
+
+  return (
+    <section id="projects" className="section bg-deep">
+      <div className="wrap">
+        <SectionTitle title="Projects" subtitle="What I tested, what I built, and how it went." />
+
+        <div role="group" aria-label="Filter projects" className="mb-10 flex flex-wrap gap-x-3 gap-y-4">
+          {FILTERS.map((f) => (
+            <button key={f.value} type="button" aria-pressed={filter === f.value} onClick={() => setFilter(f.value)} className={`btn ${filter === f.value ? 'btn-main' : ''}`}>
+              {f.label} {all.filter(matches(f.value)).length}
+            </button>
+          ))}
+        </div>
+
+        {studies.map((p, i) => <CaseStudy key={p.id} p={p} flip={i % 2 === 1} hunt={hunt} />)}
+
+        {more.length > 0 && (
+          <div className="relative border-t-[3px] border-line pt-10">
+            <h3 className="font-head text-2xl">More projects</h3>
+            <ul className="mt-5 space-y-6">
+              {more.map((p) => (
+                <li key={p.name}>
+                  <article className="grid gap-x-10 gap-y-2 md:grid-cols-[17rem_1fr]">
+                    <div>
+                      <h4 className="font-head text-xl">{p.name}</h4>
+                      <p className="font-bold text-accent3">{p.label}</p>
+                    </div>
+                    <div className="max-w-2xl">
+                      {p.role && <p><span className="font-bold">My role:</span> {p.role}</p>}
+                      <p className="mt-1 leading-relaxed">{p.desc}</p>
+                      <p className="mt-1 text-muted">{p.tech.join(', ')}</p>
+                      {p.link !== '#' && (
+                        <a href={p.link} target="_blank" rel="noreferrer" className="text-link mt-1">
+                          {p.loginRequired ? 'Open the login page' : 'Open the live site'} <Icon name="arrow" />
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
+            <Bug id="BUG-003" hunt={hunt} className="absolute right-1 top-4 w-14" />
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}

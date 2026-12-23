@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { NAV_LINKS } from '../data'
+import { SECTIONS } from '../data'
 import Icon from './Icons'
 
 export default function Navbar({ active, dark, onToggleTheme, onPreviewResume }) {
@@ -28,10 +28,10 @@ export default function Navbar({ active, dark, onToggleTheme, onPreviewResume })
         </a>
 
         <div className="flex items-center">
-          <ul className="hidden items-center xl:flex">
-            {NAV_LINKS.filter((l) => l.href !== '#projects').map((l) => (
-              <li key={l.href}>
-                <a href={l.href} aria-current={active === l.href.slice(1) ? 'true' : undefined} className={`${quick} ${active === l.href.slice(1) ? 'underline decoration-[3px]' : ''}`}>
+          <ul className="hidden items-center lg:flex">
+            {SECTIONS.filter((l) => !['hero', 'projects', 'contact'].includes(l.id)).map((l) => (
+              <li key={l.id}>
+                <a href={`#${l.id}`} aria-current={active === l.id ? 'true' : undefined} className={`${quick} ${active === l.id ? 'underline decoration-[3px]' : ''}`}>
                   {l.label}
                 </a>
               </li>
@@ -52,7 +52,7 @@ export default function Navbar({ active, dark, onToggleTheme, onPreviewResume })
             aria-controls="site-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen(!open)}
-            className="flex h-11 w-11 items-center justify-center xl:hidden"
+            className="flex h-11 w-11 items-center justify-center lg:hidden"
           >
             {open ? <Icon name="close" /> : (
               <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
@@ -64,10 +64,10 @@ export default function Navbar({ active, dark, onToggleTheme, onPreviewResume })
       </nav>
 
       {open && (
-        <ul id="site-menu" className="-mx-3 border-t-[3px] border-line px-3 py-3 sm:-mx-5 sm:px-5 xl:hidden">
-          {[{ href: '#hero', label: 'Home' }, ...NAV_LINKS, { href: '#contact', label: 'Contact' }].map((l) => (
-            <li key={l.href}>
-              <a href={l.href} onClick={() => setOpen(false)} className="flex min-h-11 items-center font-head text-xl font-bold">
+        <ul id="site-menu" className="-mx-3 border-t-[3px] border-line px-3 py-3 sm:-mx-5 sm:px-5 lg:hidden">
+          {SECTIONS.map((l) => (
+            <li key={l.id}>
+              <a href={`#${l.id}`} onClick={() => setOpen(false)} className="flex min-h-11 items-center font-head text-xl font-bold">
                 {l.label}
               </a>
             </li>
