@@ -117,7 +117,7 @@ function Celebration({ hunt, onClose }) {
   return (
     <Dialog onClose={onClose} labelledBy="party-title" className="w-full max-w-md">
       <div className="ticket p-6 text-center">
-        <svg viewBox="0 0 200 90" className="mx-auto w-52" aria-hidden="true">
+        <svg viewBox="0 0 200 90" className="mx-auto w-52 overflow-visible" aria-hidden="true">
           <g stroke="#14213d" strokeWidth="4" strokeLinejoin="round">
             <path className="confetti" d="M22 30l18-7 6 17-18 6Z" fill="#ffc72e" />
             <path className="confetti" d="M154 18l19 5-5 18-18-5Z" fill="#8ccbf0" />

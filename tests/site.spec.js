@@ -224,5 +224,20 @@ test('the tab icon is the avatar, and its files load', async ({ page, request })
   }
 })
 
+test('featured project buttons sit in the text column, right below the text', async ({ page }) => {
+  await page.goto('/')
+  for (const name of ['CURA', 'Project FIRA', 'FourFaced']) {
+    const article = page.locator('#projects article').filter({ has: page.getByRole('heading', { name, exact: true }) })
+    const box = (l) => l.evaluate((el) => { const r = el.getBoundingClientRect(); return { x: r.x, top: r.top, bottom: r.bottom } })
+    const text = await box(article.locator('dl'))
+    const button = await box(article.locator('summary'))
+    const link = await box(article.getByRole('link', { name: /Open the live site/ }))
+    expect(Math.abs(button.x - text.x)).toBeLessThan(2)
+    expect(Math.abs(link.x - text.x)).toBeLessThan(2)
+    expect(button.top - text.bottom).toBeLessThan(40)
+    expect(link.top - button.bottom).toBeLessThan(40)
+  }
+})
+
 // TODO (Jash): catching a bug opens its ticket
 // TODO (Jash): bug hunt progress is still there after a reload
