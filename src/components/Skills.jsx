@@ -6,7 +6,7 @@ const PAINT = ['bg-sky', 'bg-gold', 'bg-coral']
 
 export default function Skills({ hunt }) {
   return (
-    <section id="skills" className="section bg-deep">
+    <section id="skills" className="section">
       <div className="wrap relative">
         <SectionTitle title="Skills" />
         <Bug id="BUG-005" hunt={hunt} className="absolute right-1 top-0 w-14 md:w-16" />

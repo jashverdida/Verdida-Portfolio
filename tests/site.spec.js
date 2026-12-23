@@ -158,6 +158,9 @@ test('the page follows the approved order', async ({ page }) => {
   await page.goto('/')
   const ids = await page.locator('main > section').evaluateAll((els) => els.map((el) => el.id))
   expect(ids).toEqual(['hero', 'projects', 'about', 'experience', 'skills', 'awards', 'contact'])
+  // Neighbouring sections never share a background, so each one reads as its own block.
+  const colors = await page.locator('main > section').evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor).map((c) => (c === 'rgba(0, 0, 0, 0)' ? 'page' : c)))
+  for (let i = 1; i < colors.length; i++) expect(colors[i], ids[i]).not.toBe(colors[i - 1])
 })
 
 test('the navbar matches the page order and has no Resume item', async ({ page, isMobile }) => {

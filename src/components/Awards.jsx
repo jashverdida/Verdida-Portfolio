@@ -63,7 +63,7 @@ export default function Awards({ hunt }) {
   const open = (a) => setViewing(GALLERY.indexOf(a))
 
   return (
-    <section id="awards" className="section">
+    <section id="awards" className="section bg-deep">
       <div className="wrap relative">
         <SectionTitle title="Awards" subtitle={`4 top awards, 7 podium finishes, 4 international competitions, ${EVENTS.length} events and seminars.`} />
         <Bug id="BUG-006" hunt={hunt} className="absolute right-1 -top-3 w-14 md:top-0 md:w-16" />

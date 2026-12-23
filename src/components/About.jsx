@@ -18,7 +18,7 @@ function StatItem({ stat }) {
 
 export default function About({ onPreviewResume }) {
   return (
-    <section id="about" className="section bg-deep">
+    <section id="about" className="section">
       <div className="wrap">
         <SectionTitle title="About me" />
         <div className="grid gap-10 lg:grid-cols-[20rem_1fr] lg:gap-14">

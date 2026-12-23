@@ -4,7 +4,7 @@ import { SectionTitle } from './Chrome'
 
 export default function Experience({ hunt }) {
   return (
-    <section id="experience" className="section">
+    <section id="experience" className="section bg-deep">
       <div className="wrap relative">
         <SectionTitle title="Experience and education" />
         <Bug id="BUG-004" hunt={hunt} className="absolute right-1 top-14 w-14 md:top-0 md:w-16" />
