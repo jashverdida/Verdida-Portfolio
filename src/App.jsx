@@ -13,7 +13,6 @@ import { useActiveSection, useBugHunt, useTheme } from './hooks'
 import { SECTIONS } from './data'
 
 const SECTION_IDS = SECTIONS.map((s) => s.id)
-const navigate = (id) => document.getElementById(id)?.scrollIntoView()
 
 export default function App() {
   const [dark, setDark] = useTheme()
@@ -42,7 +41,7 @@ export default function App() {
         <Skills hunt={hunt} />
         <Awards hunt={hunt} />
         <About onPreviewResume={openResume} />
-        <Contact onToast={showToast} onNavigate={navigate} onPreviewResume={openResume} />
+        <Contact hunt={hunt} onToast={showToast} onPreviewResume={openResume} />
       </main>
 
       {resumeOpen && <ResumeModal onClose={() => setResumeOpen(false)} />}

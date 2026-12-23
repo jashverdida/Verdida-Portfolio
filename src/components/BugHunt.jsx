@@ -67,24 +67,73 @@ function BugDrawing({ id, caught }) {
 
 /** A bug on the page. Stays a button after it is caught so the ticket can be read again. */
 export function Bug({ id, hunt, onCatch, onTicketClose, className = '', style }) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(null) // null | 'ticket' | 'party'
+  const [last, setLast] = useState(false) // this catch finished the hunt
   const bug = BUGS.find((b) => b.id === id)
   const caught = hunt.caught.includes(id)
+
+  const onClick = (e) => {
+    e.currentTarget.focus() // Safari does not focus buttons on click, and the card returns focus here
+    if (!caught) {
+      onCatch?.()
+      setLast(hunt.caught.length + 1 === hunt.total)
+      hunt.catchBug(id)
+    }
+    setOpen('ticket')
+  }
+  const closeTicket = () => {
+    setOpen(last ? 'party' : null)
+    setLast(false)
+    onTicketClose?.()
+  }
+
   return (
     <>
       <button
         type="button"
         aria-haspopup="dialog"
         aria-label={caught ? `Read ticket ${id} again` : `Catch the bug ${id}`}
-        // Safari does not focus buttons on click, and the card returns focus here.
-        onClick={(e) => { e.currentTarget.focus(); if (!caught) onCatch?.(); hunt.catchBug(id); setOpen(true) }}
+        onClick={onClick}
         className={`bug ${className}`}
         style={style}
       >
         <BugDrawing id={id} caught={caught} />
       </button>
-      {open && <BugCard bug={bug} hunt={hunt} onClose={() => { setOpen(false); onTicketClose?.() }} />}
+      {open === 'ticket' && <BugCard bug={bug} hunt={hunt} onClose={closeTicket} />}
+      {open === 'party' && <Celebration hunt={hunt} onClose={() => setOpen(null)} />}
     </>
+  )
+}
+
+function Celebration({ hunt, onClose }) {
+  const toContact = () => {
+    onClose()
+    // Wait for the dialog to hand focus back before moving to the form.
+    setTimeout(() => {
+      document.getElementById('contact').scrollIntoView()
+      document.getElementById('c-name').focus({ preventScroll: true })
+    }, 0)
+  }
+  return (
+    <Dialog onClose={onClose} labelledBy="party-title" className="w-full max-w-md">
+      <div className="ticket p-6 text-center">
+        <svg viewBox="0 0 200 90" className="mx-auto w-52" aria-hidden="true">
+          <g stroke="#14213d" strokeWidth="4" strokeLinejoin="round">
+            <path className="confetti" d="M22 30l18-7 6 17-18 6Z" fill="#ffc72e" />
+            <path className="confetti" d="M154 18l19 5-5 18-18-5Z" fill="#8ccbf0" />
+            <path className="confetti" d="M160 60l16-3 4 15-17 4Z" fill="#ff7a59" />
+            <path d="M66 8c22-2 45-2 68 0 1 24-6 43-24 49l1 13c8 1 13 4 15 11-18 2-35 2-52 0 2-7 7-10 15-11l1-13C72 51 65 32 66 8Z" fill="#ffc72e" />
+            <path d="M85 30c5 4 8 8 11 13 5-11 11-18 19-24" fill="none" strokeLinecap="round" strokeWidth="6" />
+          </g>
+        </svg>
+        <h2 id="party-title" className="mt-4 font-head text-3xl leading-tight">All {hunt.total} bugs found</h2>
+        <p className="mt-3 text-lg">Release approved. You test like a pro, so let's talk.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-x-3 gap-y-4">
+          <button type="button" onClick={toContact} className="btn btn-main">Contact Jash</button>
+          <button type="button" onClick={onClose} className="btn">Keep looking around</button>
+        </div>
+      </div>
+    </Dialog>
   )
 }
 
