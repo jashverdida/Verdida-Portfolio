@@ -273,5 +273,23 @@ test('projects without a link show only their text, and the bug stays clear of i
   }
 })
 
-// TODO (Jash): catching a bug opens its ticket
+test('catching a bug opens its ticket', async ({ page }) => {
+  await page.goto('/')
+
+  const counter = page.locator('#hero').getByRole('status')
+  const bug = page.getByRole('button', { name: /BUG-001/ })
+  const ticket = page.getByRole('dialog')
+
+  await expect(counter).toHaveText('0 of 7 bugs found')
+
+  await bug.click()
+  await expect(ticket).toBeVisible()
+  await expect(ticket).toContainText('Playwright and TypeScript')
+  await expect(counter).toHaveText('1 of 7 bugs found')
+
+  await page.keyboard.press('Escape')
+  await expect(ticket).toBeHidden()
+  await expect(bug).toBeFocused()
+})
+
 // TODO (Jash): bug hunt progress is still there after a reload
