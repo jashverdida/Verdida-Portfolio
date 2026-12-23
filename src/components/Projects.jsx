@@ -24,6 +24,32 @@ function Part({ title, children }) {
 }
 
 function CaseStudy({ p, flip, hunt }) {
+  const actions = (
+    <>
+      <details className="case group mt-6">
+        <summary className="btn">
+          <span className="group-open:hidden">View case study</span>
+          <span className="hidden group-open:inline">Hide case study</span>
+          <span className="sr-only">: {p.name}</span>
+        </summary>
+        <div className={`mt-6 grid gap-6 md:grid-cols-2 ${p.shot ? 'lg:grid-cols-1' : ''}`}>
+          {p.parts.map(([title, body]) => (
+            <Part key={title} title={title}>
+              {Array.isArray(body)
+                ? <ul className="list-disc space-y-1 pl-5">{body.map((d) => <li key={d}>{d}</li>)}</ul>
+                : body}
+            </Part>
+          ))}
+        </div>
+      </details>
+      {p.link && (
+        <a href={p.link} target="_blank" rel="noreferrer" className="text-link mt-4">
+          Open the live site <span className="sr-only">for {p.name}</span><Icon name="arrow" />
+        </a>
+      )}
+    </>
+  )
+
   return (
     <article className="border-t-[3px] border-line py-10 first:border-t-0 first:pt-0">
       <div className={p.shot ? 'grid items-start gap-8 lg:grid-cols-2' : ''}>
@@ -39,6 +65,7 @@ function CaseStudy({ p, flip, hunt }) {
             <div><dt className="inline font-bold">My role: </dt><dd className="inline">{p.role}</dd></div>
             {p.result && <div><dt className="inline font-bold">Result: </dt><dd className="inline">{p.result}</dd></div>}
           </dl>
+          {p.shot && actions}
         </div>
       </div>
 
@@ -48,28 +75,7 @@ function CaseStudy({ p, flip, hunt }) {
           <Bug id="BUG-002" hunt={hunt} className="absolute -top-9 right-1 w-14 md:-top-12 md:w-16" />
         </div>
       )}
-
-      <details className="case group mt-6">
-        <summary className="btn">
-          <span className="group-open:hidden">View case study</span>
-          <span className="hidden group-open:inline">Hide case study</span>
-          <span className="sr-only">: {p.name}</span>
-        </summary>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {p.parts.map(([title, body]) => (
-            <Part key={title} title={title}>
-              {Array.isArray(body)
-                ? <ul className="list-disc space-y-1 pl-5">{body.map((d) => <li key={d}>{d}</li>)}</ul>
-                : body}
-            </Part>
-          ))}
-        </div>
-      </details>
-      {p.link && (
-        <a href={p.link} target="_blank" rel="noreferrer" className="text-link mt-4">
-          Open the live site <span className="sr-only">for {p.name}</span><Icon name="arrow" />
-        </a>
-      )}
+      {!p.shot && actions}
     </article>
   )
 }
