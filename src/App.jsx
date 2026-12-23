@@ -5,8 +5,8 @@ import { Toast } from './components/Chrome'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
 import Skills from './components/Skills'
-import { About } from './components/Sections'
-import { Achievements, AwardsWall } from './components/Achievements'
+import Awards from './components/Awards'
+import About from './components/About'
 import Contact from './components/Contact'
 import ResumeModal from './components/ResumeModal'
 import { useActiveSection, useBugHunt, useTheme } from './hooks'
@@ -40,9 +40,8 @@ export default function App() {
         <Projects hunt={hunt} />
         <Experience hunt={hunt} />
         <Skills hunt={hunt} />
-        <Achievements />
-        <AwardsWall />
-        <About onNavigate={navigate} onPreviewResume={openResume} />
+        <Awards hunt={hunt} />
+        <About onPreviewResume={openResume} />
         <Contact onToast={showToast} onNavigate={navigate} onPreviewResume={openResume} />
       </main>
 
