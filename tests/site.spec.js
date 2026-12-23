@@ -47,7 +47,7 @@ test('header links reach projects and contact in one click', async ({ page }) =>
 
 test('resume preview renders, exports, and closes with Escape', async ({ page }) => {
   await page.goto('/')
-  const opener = page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Resume' })
+  const opener = page.locator('#hero').getByRole('button', { name: 'Preview resume' })
   await opener.click()
   const dialog = page.getByRole('dialog', { name: 'Resume preview' })
   await expect(dialog.locator('canvas')).toHaveCount(4, { timeout: 15_000 })
@@ -157,7 +157,20 @@ test('a case study opens, and only projects with a link show one', async ({ page
 test('the page follows the approved order', async ({ page }) => {
   await page.goto('/')
   const ids = await page.locator('main > section').evaluateAll((els) => els.map((el) => el.id))
-  expect(ids).toEqual(['hero', 'projects', 'experience', 'skills', 'awards', 'about', 'contact'])
+  expect(ids).toEqual(['hero', 'projects', 'about', 'experience', 'skills', 'awards', 'contact'])
+})
+
+test('the navbar matches the page order and has no Resume item', async ({ page, isMobile }) => {
+  await page.goto('/')
+  const header = page.getByRole('banner')
+  if (isMobile) await header.getByRole('button', { name: 'Open menu' }).click()
+  const links = isMobile ? header.locator('#site-menu a') : header.locator('a:not([href="#hero"])')
+  const labels = ['Projects', 'About', 'Experience', 'Skills', 'Awards', 'Contact']
+  await expect(links.filter({ visible: true })).toHaveText(isMobile ? ['Home', ...labels] : labels)
+  await expect(header.getByText(/resume/i)).toHaveCount(0)
+  for (const id of ['hero', 'contact']) {
+    await expect(page.locator(`#${id}`).getByRole('button', { name: /resume/i })).toBeVisible()
+  }
 })
 
 test('award counts match what is listed, and events sit behind Show all', async ({ page }) => {

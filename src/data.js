@@ -4,10 +4,10 @@ import { HACKATHONS, MORE_AWARDS, TOP_WINS } from './awards'
 export const SECTIONS = [
   { id: 'hero', label: 'Home' },
   { id: 'projects', label: 'Projects' },
+  { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
   { id: 'awards', label: 'Awards' },
-  { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ]
 

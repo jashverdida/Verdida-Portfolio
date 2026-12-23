@@ -32,15 +32,15 @@ export default function App() {
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
-      <Navbar active={active} dark={dark} onToggleTheme={() => setDark(!dark)} onPreviewResume={openResume} />
+      <Navbar active={active} dark={dark} onToggleTheme={() => setDark(!dark)} />
 
       <main id="main">
         <Hero hunt={hunt} onPreviewResume={openResume} />
         <Projects hunt={hunt} />
+        <About onPreviewResume={openResume} />
         <Experience hunt={hunt} />
         <Skills hunt={hunt} />
         <Awards hunt={hunt} />
-        <About onPreviewResume={openResume} />
         <Contact hunt={hunt} onToast={showToast} onPreviewResume={openResume} />
       </main>
 

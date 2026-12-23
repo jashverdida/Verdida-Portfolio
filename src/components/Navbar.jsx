@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { SECTIONS } from '../data'
 import Icon from './Icons'
 
-export default function Navbar({ active, dark, onToggleTheme, onPreviewResume }) {
+export default function Navbar({ active, dark, onToggleTheme }) {
   const [open, setOpen] = useState(false)
   const toggleRef = useRef(null)
 
@@ -39,7 +39,6 @@ export default function Navbar({ active, dark, onToggleTheme, onPreviewResume })
               </li>
             ))}
           </ul>
-          <button type="button" onClick={onPreviewResume} className={quick}>Resume</button>
           <a href="#contact" aria-current={active === 'contact' ? 'true' : undefined} className={`${quick} ${active === 'contact' ? 'underline decoration-[3px]' : ''}`}>Contact</a>
 
           <button type="button" onClick={onToggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} className="flex h-11 w-11 items-center justify-center">
