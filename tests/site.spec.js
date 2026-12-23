@@ -67,6 +67,7 @@ test('project filters change the list, and login-only projects are not Live', as
   await expect(projects.locator('article')).toHaveCount(2)
   await projects.getByRole('button', { name: /^AI-powered/ }).click()
   await expect(projects.locator('article')).toHaveCount(7)
+  await projects.getByRole('button', { name: 'Show 3 more projects' }).click()
   await expect(projects.getByRole('heading', { name: /^(RUFUS|ELIXER)$/ })).toHaveCount(2)
   await projects.getByRole('button', { name: /^All/ }).click()
   await expect(projects.locator('article')).toHaveCount(13)
@@ -99,7 +100,13 @@ test('all projects are listed in the approved order', async ({ page }) => {
   const names = await page.locator('#projects article').evaluateAll((els) => els.map((el) => el.querySelector('h3, h4').textContent))
   expect(names).toEqual(['CURA', 'Project FIRA', 'Hermes QA Automation Bridge', 'FourFaced',
     'Prospect Analyzer', 'AEROGA', 'Jeswelry', 'RUFUS', 'O.L.E.A.', 'ELIXER', 'ACADUS', 'EXPoints', 'Hotel Asia Website'])
+  const more = page.locator('#more-projects')
+  await expect(more).toBeHidden()
+  await page.getByRole('button', { name: 'Show 9 more projects' }).click()
+  await expect(more).toBeVisible()
   await expect(page.getByText('Internship project, login required')).toBeVisible()
+  await page.getByRole('button', { name: 'Hide 9 more projects' }).click()
+  await expect(more).toBeHidden()
   await expect(page.locator('#projects article').first()).toContainText('My role: QA Engineer and Web Developer')
   await expect(page.getByText('Projects Built')).toHaveCount(0)
 })
@@ -246,6 +253,9 @@ test('featured project buttons sit in the text column, right below the text', as
 
 test('projects without a link show only their text, and the bug stays clear of it', async ({ page, isMobile }) => {
   await page.goto('/')
+  const toggle = page.getByRole('button', { name: 'Show 9 more projects' })
+  await expect(page.locator('#projects').getByRole('button', { name: /BUG-003/ })).toBeVisible() // findable while the list is closed
+  await toggle.click()
   const card = (name) => page.locator('#projects article').filter({ has: page.getByRole('heading', { name, exact: true }) })
   for (const name of ['AEROGA', 'Jeswelry', 'RUFUS', 'O.L.E.A.', 'ELIXER', 'ACADUS', 'EXPoints', 'Hotel Asia Website']) {
     await expect(card(name).locator('a, button, svg')).toHaveCount(0)
@@ -266,7 +276,7 @@ test('projects without a link show only their text, and the bug stays clear of i
   if (!isMobile) expect(first.width).toBeGreaterThan(rest[0].width * 2)
 
   const bug = await page.locator('#projects').getByRole('button', { name: /BUG-003/ }).boundingBox()
-  for (const el of [page.getByRole('heading', { name: 'More projects' }), card('Prospect Analyzer'), card('AEROGA')]) {
+  for (const el of [page.getByRole('button', { name: 'Hide 9 more projects' }), card('Prospect Analyzer'), card('AEROGA')]) {
     const range = await el.evaluate((node) => { const r = document.createRange(); r.selectNodeContents(node); const b = r.getBoundingClientRect(); return { x: b.x, y: b.y + scrollY, right: b.right, bottom: b.bottom + scrollY } })
     const top = bug.y + (await page.evaluate(() => scrollY))
     expect(bug.x < range.right && range.x < bug.x + bug.width && top < range.bottom && range.y < top + bug.height).toBe(false)
