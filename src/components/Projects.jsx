@@ -106,7 +106,7 @@ export default function Projects({ hunt }) {
           <div className="relative border-t-[3px] border-line pt-10">
             <h3>
               <button type="button" className="btn" aria-expanded={showMore} aria-controls="more-projects" onClick={() => setShowMore(!showMore)}>
-                {showMore ? 'Hide' : 'Show'} {more.length} more projects
+                {showMore ? 'Hide' : 'Show'} {more.length} more {more.length === 1 ? 'project' : 'projects'}
               </button>
             </h3>
             <ul id="more-projects" hidden={!showMore} className="mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-2">
@@ -120,7 +120,7 @@ export default function Projects({ hunt }) {
                     {p.tech.length > 0 && <p className="mt-1 text-muted">{p.tech.join(', ')}</p>}
                     {p.link && (
                       <a href={p.link} target="_blank" rel="noreferrer" className="text-link mt-1">
-                        {p.loginRequired ? 'Open the login page' : 'Open the live site'} <Icon name="arrow" />
+                        {p.loginRequired ? 'Open the login page' : 'Open the live site'} <span className="sr-only">for {p.name}</span><Icon name="arrow" />
                       </a>
                     )}
                   </article>
