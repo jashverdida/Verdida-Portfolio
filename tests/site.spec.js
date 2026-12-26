@@ -304,4 +304,18 @@ test('catching a bug opens its ticket', async ({ page }) => {
   await expect(bug).toBeFocused()
 })
 
-// TODO (Jash): bug hunt progress is still there after a reload
+test('bug hunt progress is still there after a reload', async ({ page }) => {
+  await page.goto('/')
+
+  const counter = page.locator('#hero').getByRole('status')
+  const bug = page.getByRole('button', { name: /BUG-001/ })
+
+  await expect(counter).toHaveText('0 of 7 bugs found')
+  await bug.click()
+  await page.keyboard.press('Escape')
+  await expect(counter).toHaveText('1 of 7 bugs found')
+
+  await page.reload()
+  await expect(counter).toHaveText('1 of 7 bugs found')
+  await expect(bug).toHaveAccessibleName('Read ticket BUG-001 again') // the same bug is still marked as caught
+})
