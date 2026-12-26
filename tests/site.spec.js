@@ -61,17 +61,19 @@ test('project filters change the list, and login-only projects are not Live', as
   await page.goto('/')
   const projects = page.locator('#projects')
   await projects.getByRole('button', { name: /^Live/ }).click()
-  await expect(projects.locator('article')).toHaveCount(3)
+  await expect(projects.locator('article')).toHaveCount(4)
+  await projects.getByRole('button', { name: 'Show 1 more project', exact: true }).click()
+  await expect(projects.getByRole('link', { name: 'Open the live site for EXPoints' })).toHaveAttribute('href', 'https://expointsgg.vercel.app/')
   await expect(projects.getByText('Prospect Analyzer')).toHaveCount(0)
   await projects.getByRole('button', { name: /^Mobile/ }).click()
   await expect(projects.locator('article')).toHaveCount(2)
   await projects.getByRole('button', { name: /^AI-powered/ }).click()
   await expect(projects.locator('article')).toHaveCount(7)
-  await projects.getByRole('button', { name: 'Show 3 more projects' }).click()
+  await expect(projects.getByRole('button', { name: 'Hide 3 more projects' })).toBeVisible() // stays open between filters
   await expect(projects.getByRole('heading', { name: /^(RUFUS|ELIXER)$/ })).toHaveCount(2)
   await projects.getByRole('button', { name: /^All/ }).click()
   await expect(projects.locator('article')).toHaveCount(13)
-  await expect(projects.getByRole('group', { name: 'Filter projects' }).getByRole('button')).toHaveText(['All 13', 'Live 3', 'AI-powered 7', 'Mobile 2'])
+  await expect(projects.getByRole('group', { name: 'Filter projects' }).getByRole('button')).toHaveText(['All 13', 'Live 4', 'AI-powered 7', 'Mobile 2'])
 })
 
 test('theme choice is saved', async ({ page }) => {
@@ -257,7 +259,7 @@ test('projects without a link show only their text, and the bug stays clear of i
   await expect(page.locator('#projects').getByRole('button', { name: /BUG-003/ })).toBeVisible() // findable while the list is closed
   await toggle.click()
   const card = (name) => page.locator('#projects article').filter({ has: page.getByRole('heading', { name, exact: true }) })
-  for (const name of ['AEROGA', 'Jeswelry', 'RUFUS', 'O.L.E.A.', 'ELIXER', 'ACADUS', 'EXPoints', 'Hotel Asia Website']) {
+  for (const name of ['AEROGA', 'Jeswelry', 'RUFUS', 'O.L.E.A.', 'ELIXER', 'ACADUS', 'Hotel Asia Website']) {
     await expect(card(name).locator('a, button, svg')).toHaveCount(0)
   }
   await expect(card('AEROGA').locator('p')).toHaveText(['2026', /^An API gateway/, 'Java 17, Spring Boot 3, MongoDB, JWT'])

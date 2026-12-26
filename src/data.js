@@ -149,10 +149,11 @@ export const PROJECTS = [
     desc: 'A grade tracking platform for students, teachers, and administrators.',
   },
   {
-    name: 'EXPoints', year: '2025', kinds: [],
+    name: 'EXPoints', year: '2025', kinds: ['live'],
     // Stack is Next.js and Supabase, but Jash has not confirmed it for publishing yet.
     tech: [],
     desc: 'A game review site where users earn XP for taking part.',
+    link: 'https://expointsgg.vercel.app/',
   },
   {
     name: 'Hotel Asia Website', year: '2026', kinds: [],
