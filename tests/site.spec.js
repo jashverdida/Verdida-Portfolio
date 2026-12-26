@@ -265,7 +265,7 @@ test('projects without a link show only their text, and the bug stays clear of i
   await expect(card('AEROGA').locator('p')).toHaveText(['2026', /^An API gateway/, 'Java 17, Spring Boot 3, MongoDB, JWT'])
   await expect(card('ELIXER').locator('p').first()).toHaveText('Hackathon prototype, 2026')
   await expect(card('O.L.E.A.').locator('p').first()).toHaveText('Hackathon prototype, 2026')
-  await expect(card('EXPoints').locator('p')).toHaveText(['2025', 'A game review site where users earn XP for taking part.'])
+  await expect(card('EXPoints').locator('p')).toHaveText(['2025', 'A game review site where users earn XP for taking part.', 'Next.js, Supabase'])
 
   // Desktop: Prospect Analyzer has the top row to itself, then two even columns of four. Mobile: one column.
   const items = await page.locator('#projects li:has(> article)').evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, bottom: r.bottom } }))

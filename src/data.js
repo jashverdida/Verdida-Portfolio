@@ -150,8 +150,7 @@ export const PROJECTS = [
   },
   {
     name: 'EXPoints', year: '2025', kinds: ['live'],
-    // Stack is Next.js and Supabase, but Jash has not confirmed it for publishing yet.
-    tech: [],
+    tech: ['Next.js', 'Supabase'],
     desc: 'A game review site where users earn XP for taking part.',
     link: 'https://expointsgg.vercel.app/',
   },
