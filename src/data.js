@@ -95,8 +95,16 @@ export const SKILL_GROUPS = [
     rows: [
       ['Languages', ['TypeScript', 'JavaScript', 'C#', 'Python', 'Java', 'HTML', 'CSS']],
       ['Frameworks', ['React', 'React Native', 'Expo', 'Angular', 'Node.js', 'Spring Boot', 'FastAPI', 'Flutter', 'Razor MVC', 'Tailwind CSS', 'Bootstrap']],
-      ['Data', ['MySQL', 'T-SQL', 'MongoDB', 'Firebase', 'Supabase', 'Strapi']],
+      ['Databases', ['MySQL', 'T-SQL', 'MongoDB', 'Firebase', 'Supabase', 'Strapi']],
       ['Tools', ['Git', 'Vite', 'Docker', 'Figma', 'Canva']],
+    ],
+  },
+  {
+    title: 'Data and Analytics',
+    rows: [
+      ['Languages', ['SQL (MySQL, PostgreSQL, T-SQL)', 'Python']],
+      ['What I do', ['Data validation', 'dashboard development', 'JSON and CSV processing']],
+      ['Tools', ['Google Analytics', 'Excel']],
     ],
   },
   {

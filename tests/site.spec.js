@@ -319,3 +319,12 @@ test('bug hunt progress is still there after a reload', async ({ page }) => {
   await expect(counter).toHaveText('1 of 7 bugs found')
   await expect(bug).toHaveAccessibleName('Read ticket BUG-001 again') // the same bug is still marked as caught
 })
+
+test('skills include the data and analytics group from the resume', async ({ page }) => {
+  await page.goto('/')
+  const skills = page.locator('#skills')
+  await expect(skills.getByRole('heading', { level: 3 })).toHaveText(['QA', 'Development', 'Data and Analytics', 'AI and Automation'])
+  for (const item of ['PostgreSQL', 'Python', 'Data validation', 'dashboard development', 'Google Analytics', 'Excel', 'JSON and CSV processing']) {
+    await expect(skills).toContainText(item)
+  }
+})

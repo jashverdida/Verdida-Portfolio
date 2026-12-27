@@ -2,7 +2,7 @@ import { SKILL_GROUPS } from '../data'
 import { Bug } from './BugHunt'
 import { SectionTitle } from './Chrome'
 
-const PAINT = ['bg-sky', 'bg-gold', 'bg-coral']
+const PAINT = ['bg-sky', 'bg-gold', 'bg-[#6fb7a2]', 'bg-coral']
 
 export default function Skills({ hunt }) {
   return (
